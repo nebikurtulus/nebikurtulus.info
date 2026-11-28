@@ -15,6 +15,7 @@ wget --recursive --level=inf --no-parent --no-host-directories \
 cd ..
 mkdir -p _site
 cp -R _mirror/. _site/
+python3 scripts/shots.py _site
 python3 scripts/postprocess.py _site
 echo "nebikurtulus.info" > _site/CNAME
 touch _site/.nojekyll
