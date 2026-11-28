@@ -1,5 +1,6 @@
 """Clean the mirrored Webflow pages for static hosting on GitHub Pages."""
 import pathlib, re, sys
+from urllib.parse import parse_qs, urlparse
 from bs4 import BeautifulSoup
 
 root = pathlib.Path(sys.argv[1])
@@ -30,6 +31,17 @@ for page in root.rglob("*.html"):
         if not h.startswith(("http", "mailto:", "tel:", "#")) and h.endswith(".html"):
             h = h[:-5]
             tag["href"] = "/" if h in ("index", "/index") else h
+
+    # 4. Load embedded videos straight from YouTube over https (the embed.ly wrapper breaks off Webflow).
+    for frame in soup.find_all("iframe", src=True):
+        src = frame["src"]
+        if src.startswith("//"):
+            src = "https:" + src
+        if "embedly.com" in src:
+            original = parse_qs(urlparse(src).query).get("src")
+            if original:
+                src = original[0]
+        frame["src"] = src
 
     out = str(soup)
     out = out.replace("</head>", BADGE_CSS + "</head>", 1)
