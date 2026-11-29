@@ -120,6 +120,10 @@ for page in root.rglob("*.html"):
         else:
             text.replace_with(re.sub(r"\s*The idea came from what I see every day working in banking operations\.", "", text))
 
+    # 6. The Etsy shops are no longer shown, so the bio should not mention them.
+    for text in soup.find_all(string=re.compile("on Etsy and Gumroad")):
+        text.replace_with(text.replace(" on Etsy and Gumroad", ""))
+
     if page.name == "index.html" and page.parent == root:
         edit_home(soup)
 
