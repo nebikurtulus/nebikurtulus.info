@@ -10,6 +10,26 @@ BADGE_CSS = "<style>.w-webflow-badge{display:none!important}</style>"
 CONTENT = pathlib.Path(__file__).resolve().parent.parent / "content"
 # Cover background per card image, so the cover can show whole on any card shape.
 COVER_BG = {"shl-card.png": "#10231c", "core-card.png": "#0b0b0b", "lean-card.png": "#efe8da"}
+# Work card media: slug -> (file prefix, domain). Cards show a looping screen recording in a browser frame.
+SHOTS = {"spare-hour-labs": ("shl", "sparehourlabs.com"), "corelogic": ("core", "corelogic0.com"),
+         "leaneats": ("lean", "leaneats0.com")}
+SHOT_HTML = ('<div class="nk-shot"><span class="nk-bar"><i></i><i></i><i></i><em>{domain}</em></span>'
+             '<video class="nk-vid" src="/images/{prefix}.mp4" poster="/images/{prefix}-poster.jpg" '
+             'autoplay muted loop playsinline preload="metadata"></video>'
+             '<span class="nk-live"><span></span>Live site \u00b7 {domain}</span></div>')
+SHOT_CSS = """<style>
+.nk-shot{position:relative;width:100%;max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+ background:#0f1a16;box-shadow:0 30px 70px -30px rgba(0,0,0,.75)}
+.nk-bar{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;background:#1d2a26;border-bottom:1px solid rgba(255,255,255,.06)}
+.nk-bar i{width:9px;height:9px;border-radius:50%;display:block}
+.nk-bar i:nth-child(1){background:#ff5f57}.nk-bar i:nth-child(2){background:#febc2e}.nk-bar i:nth-child(3){background:#28c840}
+.nk-bar em{margin-left:12px;flex:0 1 260px;height:20px;border-radius:6px;background:rgba(255,255,255,.07);color:#cfd8d4;
+ font:500 11px/20px Inter,Arial,sans-serif;font-style:normal;text-align:center}
+.nk-vid{display:block;width:100%;aspect-ratio:16/10;min-height:0;flex:0 1 auto;object-fit:cover;object-position:top}
+.nk-live{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;
+ background:rgba(16,32,28,.82);backdrop-filter:blur(6px);color:#fff;font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.02em}
+.nk-live span{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+</style>"""
 REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "CORELOGIC", "LEANEATS")
 
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
@@ -85,8 +105,10 @@ def edit_home(soup):
             a["href"] = f"/{slug}"
         img = card.select_one(".project-im2g")
         if img is not None:
-            img["style"] = (f"background-image:url('/images/{image}');background-size:contain;background-repeat:no-repeat;"
-                            f"background-position:50% 50%;background-color:{COVER_BG.get(image, '#111')}")
+            prefix, domain = SHOTS[slug]
+            img["style"] = "background:#10201c;display:flex;align-items:center;justify-content:center;padding:16px"
+            img.clear()
+            img.append(BeautifulSoup(SHOT_HTML.format(prefix=prefix, domain=domain), "html.parser"))
         heading = card.find(["h2", "h3"])
         if heading is not None:
             heading.string = title
@@ -153,6 +175,8 @@ for page in root.rglob("*.html"):
 
     if page.name == "index.html" and page.parent == root:
         edit_home(soup)
+        if soup.head is not None:
+            soup.head.append(BeautifulSoup(SHOT_CSS, "html.parser"))
 
     out = str(soup)
     out = out.replace("</head>", BADGE_CSS + "</head>", 1)
