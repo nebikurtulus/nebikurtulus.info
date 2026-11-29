@@ -86,6 +86,11 @@ def shoot(page, name, selectors):
 
 
 def dismiss_cookies(page):
+    # HubSpot's cookie banner: hide it outright so it never shows in a shot or recording.
+    try:
+        page.add_style_tag(content="#hs-eu-cookie-confirmation,#hs-banner-parent{display:none!important}")
+    except Exception:
+        pass
     for label in ("Decline", "Reject all"):
         try:
             page.get_by_role("button", name=label).first.click(timeout=2000)
@@ -127,6 +132,7 @@ def record_scroll(browser, prefix, url):
         shutil.rmtree(tmp, ignore_errors=True)
         return
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{skip:.2f}", "-i", str(video.path()), "-an",
+                    "-vf", "scale=960:-2,fps=24",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
                     "-movflags", "+faststart", str(out / f"{prefix}.mp4")], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
