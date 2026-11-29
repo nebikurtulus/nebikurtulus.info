@@ -108,6 +108,18 @@ for page in root.rglob("*.html"):
                 src = original[0]
         frame["src"] = src
 
+    # 5. Keep the current day job off the site: drop sentences about working at a bank.
+    for text in soup.find_all(string=re.compile(r"big banks|banking operations")):
+        if "big banks" in text:
+            # About bio: remove the whole paragraph and the line breaks that followed it.
+            for _ in range(2):
+                nxt = text.find_next_sibling()
+                if nxt is not None and nxt.name == "br":
+                    nxt.decompose()
+            text.extract()
+        else:
+            text.replace_with(re.sub(r"\s*The idea came from what I see every day working in banking operations\.", "", text))
+
     if page.name == "index.html" and page.parent == root:
         edit_home(soup)
 
