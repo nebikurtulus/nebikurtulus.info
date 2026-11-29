@@ -8,7 +8,26 @@ HOST = "https://nebikurtulus-com-719b786d096ccc4be2db6a.webflow.io"
 BADGE_CSS = "<style>.w-webflow-badge{display:none!important}</style>"
 
 CONTENT = pathlib.Path(__file__).resolve().parent.parent / "content"
-REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER")
+REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "CORELOGIC", "LEANEATS")
+
+# New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
+CASE_STUDIES = [
+    ("spare-hour-labs", "shl-card.png",
+     "Spare Hour Labs: designing a studio that sells less busywork",
+     "Positioning, brand and website for my own automation and web studio for Toronto small businesses, built with AI tools and designed to earn trust before there is proof.",
+     "Spare Hour Labs: Brand & Website Case Study | Nebi Kurtulus",
+     "How I designed the positioning, brand and website for Spare Hour Labs, my automation and web studio for Toronto small businesses."),
+    ("corelogic", "core-card.png",
+     "CoreLogic: a home for an AI military history channel",
+     "A searchable archive of 87 AI-made short films, a newsletter funnel and a playbook sold on the brand's own Stripe checkout, for a channel with 3.9M views.",
+     "CoreLogic: Content Brand & Website Case Study | Nebi Kurtulus",
+     "How I designed and built corelogic0.com: a searchable film archive, newsletter funnel and Stripe checkout for an AI military history channel."),
+    ("leaneats", "lean-card.png",
+     "LeanEats: a recipe brand you can search by macros",
+     "A macro finder that filters every recipe by calories and protein, mood-based browsing and a three-tier cookbook store on Stripe for my healthy recipe brand.",
+     "LeanEats: Recipe Brand & Website Case Study | Nebi Kurtulus",
+     "How I designed and built leaneats0.com: a macro finder, mood-based browsing and a cookbook store for a healthy recipe brand."),
+]
 
 
 def build_case_study(slug, title, description):
@@ -48,29 +67,29 @@ def edit_home(soup):
             el.replace_with(re.sub(r",? plus a recipe e-book", "", el))
 
     boxes = soup.select(".project-box")
-    if not boxes or soup.find("a", href="/spare-hour-labs"):
+    if not boxes:
         return
-    card = copy.copy(boxes[0])
-    for a in card.find_all("a", href=True):
-        a["href"] = "/spare-hour-labs"
-    img = card.select_one(".project-im2g")
-    if img is not None:
-        img["style"] = "background-image:url('/images/shl-card.png');background-size:cover;background-position:50% 0%"
-    heading = card.find(["h2", "h3"])
-    if heading is not None:
-        heading.string = "Spare Hour Labs: designing a studio that sells less busywork"
-    para = card.find("p")
-    if para is not None:
-        para.string = ("Positioning, brand and website for my own automation and web studio for Toronto small "
-                       "businesses, built with AI tools and designed to earn trust before there is proof.")
-    boxes[0].insert_before(card)
+    first = boxes[0]
+    for slug, image, title, text, _, _ in CASE_STUDIES:
+        if soup.find("a", href=f"/{slug}"):
+            continue
+        card = copy.copy(first)
+        for a in card.find_all("a", href=True):
+            a["href"] = f"/{slug}"
+        img = card.select_one(".project-im2g")
+        if img is not None:
+            img["style"] = f"background-image:url('/images/{image}');background-size:cover;background-position:50% 0%"
+        heading = card.find(["h2", "h3"])
+        if heading is not None:
+            heading.string = title
+        para = card.find("p")
+        if para is not None:
+            para.string = text
+        first.insert_before(card)
 
 
-build_case_study(
-    "spare-hour-labs",
-    "Spare Hour Labs: Brand & Website Case Study | Nebi Kurtulus",
-    "How I designed the positioning, brand and website for Spare Hour Labs, my automation and web studio for Toronto small businesses.",
-)
+for slug, _, _, _, page_title, description in CASE_STUDIES:
+    build_case_study(slug, page_title, description)
 
 for page in root.rglob("*.html"):
     html = page.read_text(encoding="utf-8")
