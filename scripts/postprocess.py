@@ -8,6 +8,8 @@ HOST = "https://nebikurtulus-com-719b786d096ccc4be2db6a.webflow.io"
 BADGE_CSS = "<style>.w-webflow-badge{display:none!important}</style>"
 
 CONTENT = pathlib.Path(__file__).resolve().parent.parent / "content"
+# Cover background per card image, so the cover can show whole on any card shape.
+COVER_BG = {"shl-card.png": "#10231c", "core-card.png": "#0b0b0b", "lean-card.png": "#efe8da"}
 REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "CORELOGIC", "LEANEATS")
 
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
@@ -66,6 +68,11 @@ def edit_home(soup):
         for el in card.find_all(string=re.compile("recipe e-book")):
             el.replace_with(re.sub(r",? plus a recipe e-book", "", el))
 
+    # Older case studies no longer shown on the site.
+    for box in soup.select(".project-box"):
+        if any(name in box.get_text(" ", strip=True).upper() for name in ("LEAFLOVE", "IOS CONTROL CENTER")):
+            box.decompose()
+
     boxes = soup.select(".project-box")
     if not boxes:
         return
@@ -78,7 +85,8 @@ def edit_home(soup):
             a["href"] = f"/{slug}"
         img = card.select_one(".project-im2g")
         if img is not None:
-            img["style"] = f"background-image:url('/images/{image}');background-size:cover;background-position:50% 0%"
+            img["style"] = (f"background-image:url('/images/{image}');background-size:contain;background-repeat:no-repeat;"
+                            f"background-position:50% 50%;background-color:{COVER_BG.get(image, '#111')}")
         heading = card.find(["h2", "h3"])
         if heading is not None:
             heading.string = title
