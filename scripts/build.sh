@@ -15,6 +15,8 @@ wget --recursive --level=inf --no-parent --no-host-directories \
 cd ..
 mkdir -p _site
 cp -R _mirror/. _site/
+# Files kept in the repo (resume PDF) are copied in as-is.
+cp -R static/. _site/
 python3 scripts/shots.py _site
 python3 scripts/postprocess.py _site
 echo "nebikurtulus.info" > _site/CNAME

@@ -118,6 +118,38 @@ def edit_home(soup):
         first.insert_before(card)
 
 
+RESUME = "/Nebi_Kurtulus_Resume.pdf"
+
+
+def add_resume_link(soup):
+    """Add a Resume link next to the last item of the main navigation, styled like its neighbours."""
+    if soup.find("a", href=RESUME):
+        return
+    nav = soup.select_one(".w-nav-menu") or soup.find("nav")
+    if nav is None:
+        return
+    links = [a for a in nav.find_all("a", href=True) if a.get_text(strip=True)]
+    if not links:
+        return
+    last = links[-1]
+    link = copy.copy(last)
+    link["href"] = RESUME
+    link["target"] = "_blank"
+    link["rel"] = "noopener"
+    for cls in ("w--current",):
+        if cls in link.get("class", []):
+            link["class"].remove(cls)
+    link.attrs.pop("aria-current", None)
+    texts = [t for t in link.find_all(string=True) if t.strip()]
+    if texts:
+        texts[0].replace_with("Resume")
+        for t in texts[1:]:
+            t.replace_with("")
+    else:
+        link.string = "Resume"
+    last.insert_after(link)
+
+
 for slug, _, _, _, page_title, description in CASE_STUDIES:
     build_case_study(slug, page_title, description)
 
@@ -172,6 +204,8 @@ for page in root.rglob("*.html"):
     # 6. The Etsy shops are no longer shown, so the bio should not mention them.
     for text in soup.find_all(string=re.compile("on Etsy and Gumroad")):
         text.replace_with(text.replace(" on Etsy and Gumroad", ""))
+
+    add_resume_link(soup)
 
     if page.name == "index.html" and page.parent == root:
         edit_home(soup)
