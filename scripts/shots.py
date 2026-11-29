@@ -1,5 +1,5 @@
 """Screenshot the live project sites for their case studies, then build a designed cover for each work card."""
-import pathlib, sys
+import pathlib, shutil, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
 out = pathlib.Path(sys.argv[1]) / "images"
@@ -19,6 +19,19 @@ COVERS = {
     "core": ("#0b0b0b", "#b8913f", "#1b1b1b", "#8d8676", 0.70, "corelogic0.com"),
     "lean": ("#efe8da", "#3f7a55", "#ffffff", "#8a8a8a", 0.22, "leaneats0.com"),
 }
+
+# Screen recordings already made for the Spare Hour Labs site; reused for the work cards.
+VIDEOS = {"core": "https://www.sparehourlabs.com/work/corelogic", "lean": "https://www.sparehourlabs.com/work/leaneats"}
+# Sites with no recording yet get one made here: prefix -> url.
+RECORD = {"shl": "https://www.sparehourlabs.com/"}
+
+SCROLL_TOUR = """async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await sleep(1200);
+  const end = Math.min(document.body.scrollHeight - innerHeight, 5200);
+  for (let y = 0; y <= end; y += 5) { window.scrollTo(0, y); await sleep(16); }
+  await sleep(1200);
+}"""
 
 LOAD_LAZY = """async () => {
   for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 250)); }
@@ -72,6 +85,53 @@ def shoot(page, name, selectors):
     print("no selector matched for", name)
 
 
+def dismiss_cookies(page):
+    for label in ("Decline", "Reject all"):
+        try:
+            page.get_by_role("button", name=label).first.click(timeout=2000)
+            page.wait_for_timeout(500)
+            return
+        except Exception:
+            pass
+
+
+def fetch_videos():
+    for prefix, base in VIDEOS.items():
+        for ext, name in ((".mp4", f"{prefix}.mp4"), ("-poster.jpg", f"{prefix}-poster.jpg")):
+            try:
+                req = urllib.request.Request(base + ext, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    (out / name).write_bytes(resp.read())
+            except Exception as err:
+                print("could not download", base + ext, err)
+
+
+def record_scroll(browser, prefix, url):
+    """Record a slow scroll through a live site and save it as a small looping mp4."""
+    tmp = out / "_rec"
+    started = time.time()
+    ctx = browser.new_context(viewport={"width": 1200, "height": 750}, record_video_dir=str(tmp),
+                              record_video_size={"width": 1200, "height": 750})
+    page = ctx.new_page()
+    page.goto(url, wait_until="networkidle", timeout=60000)
+    dismiss_cookies(page)
+    page.wait_for_timeout(1500)
+    page.screenshot(path=str(out / f"{prefix}-poster.jpg"), type="jpeg", quality=85)
+    skip = time.time() - started
+    page.evaluate(SCROLL_TOUR)
+    video = page.video
+    ctx.close()
+    if shutil.which("ffmpeg") is None:
+        # No encoder available: keep the browser's own recording (plays in modern browsers).
+        shutil.copy(video.path(), out / f"{prefix}.mp4")
+        shutil.rmtree(tmp, ignore_errors=True)
+        return
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{skip:.2f}", "-i", str(video.path()), "-an",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(out / f"{prefix}.mp4")], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def make_cover(browser, prefix):
     hero, mobile = out / f"{prefix}-hero.png", out / f"{prefix}-mobile.png"
     if not hero.exists() or not mobile.exists():
@@ -97,6 +157,7 @@ with sync_playwright() as p:
             desk = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
             desk.goto(url, wait_until="networkidle", timeout=60000)
             desk.wait_for_timeout(2000)
+            dismiss_cookies(desk)
             desk.screenshot(path=str(out / f"{prefix}-hero.png"))
             # Load lazy images and hide the sticky menu so section shots are clean.
             desk.evaluate(LOAD_LAZY)
@@ -116,5 +177,15 @@ with sync_playwright() as p:
             make_cover(browser, prefix)
         except Exception as err:
             print("could not build cover for", prefix, err)
+    fetch_videos()
+    for prefix, url in RECORD.items():
+        try:
+            record_scroll(browser, prefix, url)
+        except Exception as err:
+            print("could not record", url, err)
+    for prefix in SITES:
+        # Without a poster the card would show an empty frame until the video loads.
+        if not (out / f"{prefix}-poster.jpg").exists() and (out / f"{prefix}-hero.png").exists():
+            shutil.copy(out / f"{prefix}-hero.png", out / f"{prefix}-poster.jpg")
     browser.close()
 print("screenshots saved to", out)
