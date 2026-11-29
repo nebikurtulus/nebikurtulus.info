@@ -82,7 +82,7 @@ def make_cover(browser, prefix):
     html.write_text(COVER_HTML.format(bg=bg, accent=accent, bar=bar, bartext=bartext, shadow=shadow,
                                       domain=domain, hero=hero.name, mobile=mobile.name), encoding="utf-8")
     page = browser.new_page(viewport={"width": 1200, "height": 1200})
-    page.goto(html.as_uri())
+    page.goto(html.resolve().as_uri())
     page.wait_for_timeout(500)
     page.screenshot(path=str(out / f"{prefix}-card.png"))
     page.close()
