@@ -1,4 +1,4 @@
-"""Screenshot the live project sites for their case studies."""
+"""Screenshot the live project sites for their case studies, then build a designed cover for each work card."""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 
@@ -12,6 +12,50 @@ SITES = {
                                               "playbook": ["#playbook", "section:has-text('AI Video Studio')"]}),
     "lean": ("https://www.leaneats0.com/", {"finder": ["#finder"], "books": ["#books", "#cookbooks"]}),
 }
+
+# Cover look per brand: background, glow accent, browser bar colour, bar text colour, shadow strength, address shown.
+COVERS = {
+    "shl": ("#10231c", "#e2b54a", "#1c2c26", "#93a69d", 0.55, "sparehourlabs.com"),
+    "core": ("#0b0b0b", "#b8913f", "#1b1b1b", "#8d8676", 0.70, "corelogic0.com"),
+    "lean": ("#efe8da", "#3f7a55", "#ffffff", "#8a8a8a", 0.22, "leaneats0.com"),
+}
+
+LOAD_LAZY = """async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 250)); }
+  window.scrollTo(0, 0);
+}"""
+
+HIDE_FIXED = """() => {
+  for (const el of document.querySelectorAll('body *')) {
+    const pos = getComputedStyle(el).position;
+    if (pos === 'fixed' || pos === 'sticky') el.style.setProperty('visibility', 'hidden', 'important');
+  }
+}"""
+
+COVER_HTML = """<!doctype html><html><head><style>
+* {{ box-sizing: border-box; margin: 0; }}
+body {{ width: 1200px; height: 1200px; background: {bg}; overflow: hidden; position: relative;
+       font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; }}
+.glow {{ position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 45% 48%, {accent}55, transparent 70%); }}
+.browser {{ position: absolute; left: 90px; top: 198px; width: 900px; border-radius: 18px; overflow: hidden;
+           background: {bar}; box-shadow: 0 40px 90px rgba(0,0,0,{shadow}), 0 0 0 1px rgba(0,0,0,.08); }}
+.bar {{ height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; position: relative; }}
+.bar i {{ width: 12px; height: 12px; border-radius: 50%; display: block; }}
+.bar i:nth-child(1) {{ background: #ff5f57; }} .bar i:nth-child(2) {{ background: #febc2e; }} .bar i:nth-child(3) {{ background: #28c840; }}
+.bar span {{ position: absolute; left: 50%; transform: translateX(-50%); font-size: 15px; color: {bartext};
+            background: rgba(127,127,127,.12); padding: 6px 70px; border-radius: 8px; }}
+.browser img {{ display: block; width: 100%; }}
+.phone {{ position: absolute; left: 845px; top: 378px; width: 290px; padding: 11px; border-radius: 48px; background: #0d0d0d;
+         box-shadow: 0 40px 80px rgba(0,0,0,{shadow}), inset 0 0 0 2px #333; }}
+.screen {{ height: 600px; border-radius: 38px; overflow: hidden; position: relative; background: #fff; }}
+.screen img {{ width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }}
+.island {{ position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 86px; height: 24px;
+          border-radius: 14px; background: #0d0d0d; }}
+</style></head><body>
+<div class="glow"></div>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>{domain}</span></div><img src="{hero}"></div>
+<div class="phone"><div class="screen"><img src="{mobile}"></div></div>
+</body></html>"""
 
 
 def shoot(page, name, selectors):
@@ -28,6 +72,23 @@ def shoot(page, name, selectors):
     print("no selector matched for", name)
 
 
+def make_cover(browser, prefix):
+    hero, mobile = out / f"{prefix}-hero.png", out / f"{prefix}-mobile.png"
+    if not hero.exists() or not mobile.exists():
+        print("cover skipped, missing screenshots for", prefix)
+        return
+    bg, accent, bar, bartext, shadow, domain = COVERS[prefix]
+    html = out / f"_{prefix}-cover.html"
+    html.write_text(COVER_HTML.format(bg=bg, accent=accent, bar=bar, bartext=bartext, shadow=shadow,
+                                      domain=domain, hero=hero.name, mobile=mobile.name), encoding="utf-8")
+    page = browser.new_page(viewport={"width": 1200, "height": 1200})
+    page.goto(html.as_uri())
+    page.wait_for_timeout(500)
+    page.screenshot(path=str(out / f"{prefix}-card.png"))
+    page.close()
+    html.unlink()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for prefix, (url, sections) in SITES.items():
@@ -37,7 +98,10 @@ with sync_playwright() as p:
             desk.goto(url, wait_until="networkidle", timeout=60000)
             desk.wait_for_timeout(2000)
             desk.screenshot(path=str(out / f"{prefix}-hero.png"))
-            desk.screenshot(path=str(out / f"{prefix}-card.png"))
+            # Load lazy images and hide the sticky menu so section shots are clean.
+            desk.evaluate(LOAD_LAZY)
+            desk.wait_for_timeout(1000)
+            desk.evaluate(HIDE_FIXED)
             for key, selectors in sections.items():
                 shoot(desk, f"{prefix}-{key}.png", selectors)
             desk.close()
@@ -48,5 +112,9 @@ with sync_playwright() as p:
             phone.close()
         except Exception as err:
             print("could not capture", url, err)
+        try:
+            make_cover(browser, prefix)
+        except Exception as err:
+            print("could not build cover for", prefix, err)
     browser.close()
 print("screenshots saved to", out)
