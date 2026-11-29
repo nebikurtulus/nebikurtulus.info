@@ -123,7 +123,18 @@ RESUME = "/Nebi_Kurtulus_Resume.pdf"
 
 def add_resume_link(soup):
     """Add a Resume link next to the last item of the main navigation, styled like its neighbours."""
-    if soup.find("a", href=RESUME):
+    # Old resume links from Webflow (a Drive file or a PDF on the CDN) point to an outdated copy: send them to the current PDF.
+    replaced = False
+    for a in soup.find_all("a", href=True):
+        h = a["href"].lower()
+        label = a.get_text(" ", strip=True).lower()
+        if (h.endswith(".pdf") or "drive.google.com" in h or "docs.google.com" in h
+                or label in ("resume", "cv", "my resume", "download resume", "download cv")):
+            a["href"] = RESUME
+            a["target"] = "_blank"
+            a["rel"] = "noopener"
+            replaced = True
+    if replaced or soup.find("a", href=RESUME):
         return
     nav = soup.select_one(".w-nav-menu") or soup.find("nav")
     if nav is None:
