@@ -35,7 +35,7 @@
     <div class="ll-num">04 / Version 2</div>
     <h2 class="ll-h2">My own app, connected straight to each platform</h2>
     <p class="ll-p">The brief stayed the same; the plumbing changed. Version 2 is a Google Apps Script web app that talks directly to the YouTube, Meta and TikTok APIs through my own developer apps, plus Cloudflare for website visits. Every morning a trigger collects the numbers into a Google Sheet, and the app serves them as a portal that only my account can open. App keys and access tokens live in the script's private settings, never in the code, and are stripped from any error message before it is stored or shown.</p>
-    <p class="ll-p">Not everything worked the first time. Google sign-in broke when several Google accounts were signed in at once, because Google adds account details to its return address that Apps Script cannot handle. The fix was a small return page on the Spare Hour Labs site that passes on only what the app needs. Video uploads hit Apps Script's size limit, so the portal sends videos in 8 MB pieces.</p>
+    <p class="ll-p">Not everything worked the first time. Google sign-in broke when several Google accounts were signed in at once, because Google adds account details to its return address that Apps Script cannot handle. The fix was a small return page on the Spare Hour Labs site that passes on only what the app needs. Video uploads hit Apps Script's size limit, so the portal sends videos in 8 MB pieces. I kept improving it in small releases while using it every day; it is now on its 24th version.</p>
   </div>
 
   <div class="ll-sec">
@@ -64,7 +64,7 @@
   <div class="ll-sec">
     <div class="ll-num">08 / Websites and reports</div>
     <h2 class="ll-h2">Sites next to socials, and a report that writes itself</h2>
-    <p class="ll-p">Each brand's website has its own card with visits and page views from Cloudflare. A site that is not set up yet says exactly that, and what is needed to start measuring, rather than showing a zero. Any view can be exported as a PDF report, and a Monday email sends the same report to me, summary first, evidence after.</p>
+    <p class="ll-p">Each brand's website has its own card with visits and page views from Cloudflare. A site that is not set up yet says exactly that, and what is needed to start measuring, rather than showing a zero. Any view can be exported as a PDF report, and a Monday email sends the same report to me, summary first, evidence after. Both follow the Spare Hour Labs design system: a dark ink header band with the logo, green numbers and bars, amber kept for a single accent line, Space Grotesk for headings and figures and Inter for text.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-websites.jpg" alt="Websites: visits per brand site with honest empty states" loading="lazy"></div>
   </div>
 
