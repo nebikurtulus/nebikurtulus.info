@@ -1,76 +1,77 @@
 <div class="ll-wrap">
   <div class="ll-eyebrow">Internal tool, dashboard design and automation</div>
   <h1 class="ll-title">Control Center: one dashboard to measure, learn from and publish to every account</h1>
-  <p class="ll-lead">I run four brands, CoreLogic, LeanEats, Fluent Card and Peritally, across YouTube, Instagram, Facebook and TikTok, plus their websites. Checking every account one by one took hours and I noticed problems late. I designed and built Control Center, a web app that brings every account's numbers into one screen, tells me what is working, and lets me send one video to every account after I approve it.</p>
+  <p class="ll-lead">I run four brands, CoreLogic, LeanEats, Fluent Card and Peritally, across YouTube, Instagram, Facebook and TikTok, plus their websites. Checking every account one by one took hours and I noticed problems late. With Claude as my engineering partner, I designed and built Control Center: a private web app that collects every account's numbers each morning, tells me what is working, and sends one video to every account only after I approve it.</p>
   <div class="ll-frame"><img class="ll-img" src="/images/cc/light-overview.jpg" alt="Control Center overview: followers, new followers, views, engagement, posts and website visits across all brands" loading="lazy"></div>
   <div class="ll-meta">
-    <div><div class="ll-meta-k">Role</div><div class="ll-meta-v">Product owner, designer and builder</div></div>
+    <div><div class="ll-meta-k">Role</div><div class="ll-meta-v">Product owner and designer, built with Claude</div></div>
     <div><div class="ll-meta-k">Timeline</div><div class="ll-meta-v">Dec 2026</div></div>
     <div><div class="ll-meta-k">Scope</div><div class="ll-meta-v">4 brands on YouTube, Instagram, Facebook and TikTok, plus their websites</div></div>
-    <div><div class="ll-meta-k">Tools</div><div class="ll-meta-v">Claude, Google Apps Script, YouTube and Meta APIs, Cloudflare analytics, Google Drive</div></div>
-    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Brief, dashboard, insights, publishing flow, PDF report, light and dark themes</div></div>
+    <div><div class="ll-meta-k">Stack</div><div class="ll-meta-v">Google Apps Script, Google Sheets, YouTube Data API, Meta Graph API, TikTok API, Cloudflare analytics</div></div>
+    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Dashboard, insights, publishing queue, PDF report, weekly email, light and dark themes</div></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">01 / The problem</div>
     <h2 class="ll-h2">A dozen logins to answer one question</h2>
-    <p class="ll-p">"How are things going?" meant opening every account on every platform. I could not see at a glance which account was growing and which had stalled. The same video was uploaded to each account by hand, with a new description written each time. And I found out about a post that did not go out, or an account that went quiet, days later.</p>
+    <p class="ll-p">"How are things going?" meant opening every account on every platform. I could not see at a glance which account was growing and which had stalled. The same video was uploaded to each account by hand, with a new description each time, and I found out about a post that never went out, or an account that had gone quiet, days later.</p>
     <div class="ll-hmw">How might one screen show what needs attention today, and one approval send a post everywhere, without anything going live behind my back?</div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">02 / The brief</div>
     <h2 class="ll-h2">Rules first, tools second</h2>
-    <p class="ll-p">I started by writing a brief: every account, site and app in scope, what the first screen must answer, and what the tool must never do. Never show a made-up number; if data does not arrive, leave it empty and say why. Never post without my approval. Build one step at a time and check each number against the platform's own analytics.</p>
+    <p class="ll-p">I started with a written brief: every account, site and app in scope, what the first screen must answer, and what the tool must never do. Never show a made-up number; if data does not arrive, leave it empty and say why. Never post without my approval. Build one step at a time and check each number against the platform's own analytics.</p>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">03 / Version 1</div>
-    <h2 class="ll-h2">A dashboard inside Claude, and its limits</h2>
-    <p class="ll-p">The first version was a dashboard page inside Claude, fed by Windsor.ai, a service that collects social media statistics. Instagram, TikTok and Facebook numbers came in first, along with alerts about accounts whose views had dropped. Then the limits showed up: the trial plan capped the number of accounts, YouTube data stopped every day when the service hit its quota, and posting could not be controlled the way the brief required.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/v1-dashboard.jpg" alt="Version 1: the first dashboard built inside Claude, in Turkish" loading="lazy"></div>
+    <h2 class="ll-h2">A dashboard on a connector service, and its limits</h2>
+    <p class="ll-p">The first version was a dashboard page inside Claude, fed by Windsor.ai, a service that collects social media statistics. Twelve accounts were connected, Instagram, TikTok and Facebook numbers came in, and alerts flagged accounts whose views had dropped. Then the limits showed up: the plan capped the number of accounts, YouTube data stopped every day when the service hit its daily quota, and posting could not be controlled the way the brief required.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/cc/v1-dashboard.jpg" alt="Version 1: the first dashboard, built inside Claude, in Turkish" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">04 / Version 2</div>
     <h2 class="ll-h2">My own app, connected straight to each platform</h2>
-    <p class="ll-p">The brief stayed the same; the plumbing changed. Version 2 is a web app on Google Apps Script that talks directly to YouTube, Facebook and Instagram, and to Cloudflare for website visits. Each account is linked once, and the access tokens stay in my own Google account. No middleman, no account cap and no daily quota from a third party. I kept improving it in small releases while using it every day; it is now on its 24th version.</p>
+    <p class="ll-p">The brief stayed the same; the plumbing changed. Version 2 is a Google Apps Script web app that talks directly to the YouTube, Meta and TikTok APIs through my own developer apps, plus Cloudflare for website visits. Every morning a trigger collects the numbers into a Google Sheet, and the app serves them as a portal that only my account can open. App keys and access tokens live in the script's private settings, never in the code, and are stripped from any error message before it is stored or shown.</p>
+    <p class="ll-p">Not everything worked the first time. Google sign-in broke when several Google accounts were signed in at once, because Google adds account details to its return address that Apps Script cannot handle. The fix was a small return page on the Spare Hour Labs site that passes on only what the app needs. Video uploads hit Apps Script's size limit, so the portal sends videos in 8 MB pieces.</p>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">05 / Overview</div>
     <h2 class="ll-h2">Six numbers, then what needs attention</h2>
-    <p class="ll-p">The overview opens with a greeting and six cards: followers, new followers, views, engagement, posts published and website visits, each with a small trend line and its change against the previous period. Filters for period, brand and platform sit above, so the same screen answers "how is LeanEats doing on Instagram this month?". When there is not enough history to compare, the card says so instead of guessing.</p>
-    <p class="ll-p">Below the numbers, a daily chart compares platforms, and a "Needs attention" list flags accounts whose views dropped sharply or that have gone quiet, each with a next step: "See why" or "Write a post".</p>
+    <p class="ll-p">The overview opens with six cards: followers, new followers, views, engagement, posts published and website visits, each with a small trend line and its change against the previous period. Filters for period, brand and platform sit above, so the same screen answers "how is LeanEats doing on Instagram this month?".</p>
+    <p class="ll-p">The comparisons are deliberately strict. A change is only shown when the accounts measured in both periods carry at least 90 percent of the total; otherwise the card says there is not enough history to compare. Below the numbers, a daily chart compares platforms, and "Needs attention" lists accounts whose views dropped sharply, accounts that have gone quiet and connections about to expire, each with one next step.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-trends.jpg" alt="Views by platform over 14 days and the Needs attention list" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">06 / Insights</div>
     <h2 class="ll-h2">What my own posts say about what works</h2>
-    <p class="ll-p">Numbers alone do not say what to do next, so Insights compares more than 150 of my posts, each against the typical post of its own account. It turns that into plain advice: which day and time slots do best, whether short or long titles perform better, and which single post is worth a follow-up. A note under the list is honest about its limits: these are patterns in my own posts, not proof of cause.</p>
+    <p class="ll-p">Numbers alone do not say what to do next. Insights compares every stored post with the typical (median) post of its own account, so a small account and a large one can be read side by side. It turns the result into plain advice: which days and times do best, whether short or long titles perform better, and which post deserves a follow-up. A note under the list states its limits: these are patterns in my own posts, not proof of cause.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-insights.jpg" alt="Insights: what to do next, best day and best time to post" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">07 / Publish</div>
     <h2 class="ll-h2">Write once, review, send to every account</h2>
-    <p class="ll-p">A post starts with a brand, a title and one video from Google Drive. I tick the accounts it should go to, and a text box opens for each so the caption can fit the platform. I can set a send time or send as soon as I approve. Drafts wait in a list for approval, and scheduled posts appear on a calendar.</p>
-    <p class="ll-p">Safety is designed in, not added later. The tool runs in draft mode at first, and nothing is posted until Approve is pressed twice. A banner explains what the tool cannot undo, and platform limits are shown where they apply, such as TikTok posting that switches on only after the platform reviews the app.</p>
+    <p class="ll-p">A post starts with a brand, a title and one video from Google Drive or an upload. I tick the accounts it should go to, and each gets its own text box so the caption fits the platform. Every post starts as a draft and nothing goes out until I approve it. A post with a send time waits for an hourly check; scheduled posts appear on a calendar.</p>
+    <p class="ll-p">Safety is built in. Until the draft-mode date, approved YouTube uploads are always private, and Instagram stays closed because it has no private posts. TikTok posting switches on only after TikTok reviews the app, and the screen says so instead of failing silently. If a TikTok account was linked with the wrong login, the app spots it and asks for a reconnect.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-publish.jpg" alt="Publish screen: draft mode notice, brand, title, video and accounts to post to" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">08 / Websites</div>
-    <h2 class="ll-h2">Sites next to socials, same rules</h2>
-    <p class="ll-p">Each brand's website sits on its own card with visits, page views and the change against the previous period, measured by Cloudflare. A site that is not set up yet says exactly that, and what is needed to start measuring, rather than showing a zero.</p>
+    <div class="ll-num">08 / Websites and reports</div>
+    <h2 class="ll-h2">Sites next to socials, and a report that writes itself</h2>
+    <p class="ll-p">Each brand's website has its own card with visits and page views from Cloudflare. A site that is not set up yet says exactly that, and what is needed to start measuring, rather than showing a zero. Any view can be exported as a PDF report, and a Monday email sends the same report to me, summary first, evidence after.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-websites.jpg" alt="Websites: visits per brand site with honest empty states" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">09 / Details that matter</div>
-    <h2 class="ll-h2">Built to be trusted and used daily</h2>
-    <p class="ll-p">A sync runs on its own, with a "Sync now" button and a "synced 3h ago" note so I always know how fresh the numbers are. Any view can be exported as a PDF report, and a weekly summary arrives by email. Both follow the Spare Hour Labs design system: a dark ink header band with the logo, green numbers and bars, amber kept for a single accent line, Space Grotesk for headings and figures and Inter for text. There is a light theme for daytime and a dark theme for late nights.</p>
+    <div class="ll-num">09 / Small things that build trust</div>
+    <h2 class="ll-h2">Made to be used every day</h2>
+    <p class="ll-p">Errors from the platforms are turned into one plain sentence and the one thing to do about it, with the raw message kept in Settings. A "Sync now" button and a "synced 3h ago" note show how fresh the numbers are. Personal accounts are never collected. And there is a light theme for the day and a dark theme for late nights.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px">
       <img src="/images/cc/light-overview.jpg" alt="Control Center in the light theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
       <img src="/images/cc/dark-overview.jpg" alt="Control Center in the dark theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
@@ -80,6 +81,6 @@
   <div class="ll-sec">
     <div class="ll-num">10 / Reflection</div>
     <h2 class="ll-h2">Ship the first version to find the real requirements</h2>
-    <p class="ll-p">Version 1 was not wasted. Using it every morning showed which numbers I actually looked at, which alerts were useful, and where an off-the-shelf service would always fall short. Because the rules lived in the brief and not in a tool, switching to my own app took days, not a rethink.</p>
+    <p class="ll-p">Version 1 was not wasted. Using it every morning showed which numbers I actually looked at, which alerts were useful, and where an off-the-shelf service would always fall short. Because the rules lived in the brief and not in a tool, moving to my own app took days, not a rethink. I do not write code by hand; my job was the product: deciding what to build, what it must never do, and checking every number it shows.</p>
   </div>
 </div>
