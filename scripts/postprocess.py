@@ -37,10 +37,10 @@ REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "COR
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
 CASE_STUDIES = [
     ("control-center", "auto-card.png",
-     "Control center: see, approve and post across 15 social accounts",
-     "Dashboard and workflow design that brings every account's numbers into one screen and sends each post everywhere after a single approval.",
-     "Control Center: Social Media Automation Case Study | Nebi Kurtulus",
-     "How I designed a control center and an approval-based publishing flow for 15 social accounts with Claude, Windsor.ai, Notion and Make."),
+     "Control Center: one dashboard to measure and publish across every account",
+     "A web app I designed and built for four brands: every account's numbers on one screen, advice from my own posts, and one approval to post everywhere.",
+     "Control Center: Social Media Dashboard Case Study | Nebi Kurtulus",
+     "How I designed and built Control Center, a dashboard and publishing tool for four brands across YouTube, Instagram, Facebook and TikTok."),
     ("beaute-clinique", "beaute-card.png",
      "Beauté Clinique: a boutique clinic site that books on WhatsApp",
      "Competitor research, design and a trilingual build for a one-practitioner aesthetics clinic in Rio, with every page leading to a WhatsApp conversation.",
