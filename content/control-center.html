@@ -20,12 +20,25 @@
 
   <div class="ll-sec">
     <div class="ll-num">02 / The brief</div>
-    <h2 class="ll-h2">Defining "done" before building anything</h2>
-    <p class="ll-p">I wrote the brief like a product spec: the problems, the exact scope, what the finished tool must do, what it must never do, and the order to build it in. The first screen should answer "where do I stand today" with five or six numbers and their weekly change. Problems should sit near the top. Posting should start from one upload. It had to read easily on a phone, and I had to be able to run it without writing code. Three rules were not negotiable: never show a made-up number, never post without my approval, and build one tested step at a time.</p>
+    <h2 class="ll-h2">Rules first, tools second</h2>
+    <p class="ll-p">I started by writing a brief: every account, site and app in scope, what the first screen must answer, and what the tool must never do. Never show a made-up number; if data does not arrive, leave it empty and say why. Never post without my approval. Build one step at a time and check each number against the platform's own analytics.</p>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">03 / Overview</div>
+    <div class="ll-num">03 / Version 1</div>
+    <h2 class="ll-h2">A dashboard inside Claude, and its limits</h2>
+    <p class="ll-p">The first version was a dashboard page inside Claude, fed by Windsor.ai, a service that collects social media statistics. Instagram, TikTok and Facebook numbers came in first, along with alerts about accounts whose views had dropped. Then the limits showed up: the trial plan capped the number of accounts, YouTube data stopped every day when the service hit its quota, and posting could not be controlled the way the brief required.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/cc/v1-dashboard.jpg" alt="Version 1: the first dashboard built inside Claude, in Turkish" loading="lazy"></div>
+  </div>
+
+  <div class="ll-sec">
+    <div class="ll-num">04 / Version 2</div>
+    <h2 class="ll-h2">My own app, connected straight to each platform</h2>
+    <p class="ll-p">The brief stayed the same; the plumbing changed. Version 2 is a web app on Google Apps Script that talks directly to YouTube, Facebook and Instagram, and to Cloudflare for website visits. Each account is linked once, and the access tokens stay in my own Google account. No middleman, no account cap and no daily quota from a third party.</p>
+  </div>
+
+  <div class="ll-sec">
+    <div class="ll-num">05 / Overview</div>
     <h2 class="ll-h2">Six numbers, then what needs attention</h2>
     <p class="ll-p">The overview opens with a greeting and six cards: followers, new followers, views, engagement, posts published and website visits, each with a small trend line and its change against the previous period. Filters for period, brand and platform sit above, so the same screen answers "how is LeanEats doing on Instagram this month?". When there is not enough history to compare, the card says so instead of guessing.</p>
     <p class="ll-p">Below the numbers, a daily chart compares platforms, and a "Needs attention" list flags accounts whose views dropped sharply or that have gone quiet, each with a next step: "See why" or "Write a post".</p>
@@ -33,14 +46,14 @@
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">04 / Insights</div>
+    <div class="ll-num">06 / Insights</div>
     <h2 class="ll-h2">What my own posts say about what works</h2>
     <p class="ll-p">Numbers alone do not say what to do next, so Insights compares more than 150 of my posts, each against the typical post of its own account. It turns that into plain advice: which day and time slots do best, whether short or long titles perform better, and which single post is worth a follow-up. A note under the list is honest about its limits: these are patterns in my own posts, not proof of cause.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-insights.jpg" alt="Insights: what to do next, best day and best time to post" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">05 / Publish</div>
+    <div class="ll-num">07 / Publish</div>
     <h2 class="ll-h2">Write once, review, send to every account</h2>
     <p class="ll-p">A post starts with a brand, a title and one video from Google Drive. I tick the accounts it should go to, and a text box opens for each so the caption can fit the platform. I can set a send time or send as soon as I approve. Drafts wait in a list for approval, and scheduled posts appear on a calendar.</p>
     <p class="ll-p">Safety is designed in, not added later. The tool runs in draft mode at first, and nothing is posted until Approve is pressed twice. A banner explains what the tool cannot undo, and platform limits are shown where they apply, such as TikTok posting that switches on only after the platform reviews the app.</p>
@@ -48,16 +61,16 @@
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">06 / Websites</div>
+    <div class="ll-num">08 / Websites</div>
     <h2 class="ll-h2">Sites next to socials, same rules</h2>
     <p class="ll-p">Each brand's website sits on its own card with visits, page views and the change against the previous period, measured by Cloudflare. A site that is not set up yet says exactly that, and what is needed to start measuring, rather than showing a zero.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/light-websites.jpg" alt="Websites: visits per brand site with honest empty states" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">07 / Details that matter</div>
+    <div class="ll-num">09 / Details that matter</div>
     <h2 class="ll-h2">Built to be trusted and used daily</h2>
-    <p class="ll-p">Each account is linked once, and access tokens stay in my own Google account. A sync runs on its own, with a "Sync now" button and a "synced 3h ago" note so I always know how fresh the numbers are. A PDF report turns any view into something I can share. There is a light theme for daytime and a dark theme for late nights.</p>
+    <p class="ll-p">A sync runs on its own, with a "Sync now" button and a "synced 3h ago" note so I always know how fresh the numbers are. A PDF report turns any view into something I can share. There is a light theme for daytime and a dark theme for late nights.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px">
       <img src="/images/cc/light-overview.jpg" alt="Control Center in the light theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
       <img src="/images/cc/dark-overview.jpg" alt="Control Center in the dark theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
@@ -65,8 +78,8 @@
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">08 / Reflection</div>
-    <h2 class="ll-h2">The brief is the product</h2>
-    <p class="ll-p">The most valuable work happened before any code: naming the problems precisely, deciding what the first screen must answer, and writing down the rules the tool may never break. The first plan used an off-the-shelf connector service; when it hit account limits and quotas, the brief stayed the same and only the plumbing changed. That is the approach I bring to automating work for any small business drowning in tabs.</p>
+    <div class="ll-num">10 / Reflection</div>
+    <h2 class="ll-h2">Ship the first version to find the real requirements</h2>
+    <p class="ll-p">Version 1 was not wasted. Using it every morning showed which numbers I actually looked at, which alerts were useful, and where an off-the-shelf service would always fall short. Because the rules lived in the brief and not in a tool, switching to my own app took days, not a rethink.</p>
   </div>
 </div>
