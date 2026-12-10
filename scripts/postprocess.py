@@ -36,16 +36,21 @@ REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "COR
 
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
 CASE_STUDIES = [
-    ("peritally", "peri-card.png",
-     "Peritally: a private perimenopause tracker for the doctor's visit",
-     "UX research, design and build of an iPhone app: ten-second daily logging, before-and-after dose charts and a one-page doctor report, with every byte kept on the phone.",
-     "Peritally: iOS App UX Case Study | Nebi Kurtulus",
-     "How I researched, designed and built Peritally, a private perimenopause and HRT symptom tracker with a one-page doctor report."),
+    ("control-center", "auto-card.png",
+     "Control center: see, approve and post across 15 social accounts",
+     "Dashboard and workflow design that brings every account's numbers into one screen and sends each post everywhere after a single approval.",
+     "Control Center: Social Media Automation Case Study | Nebi Kurtulus",
+     "How I designed a control center and an approval-based publishing flow for 15 social accounts with Claude, Windsor.ai, Notion and Make."),
     ("beaute-clinique", "beaute-card.png",
      "Beauté Clinique: a boutique clinic site that books on WhatsApp",
      "Competitor research, design and a trilingual build for a one-practitioner aesthetics clinic in Rio, with every page leading to a WhatsApp conversation.",
      "Beauté Clinique: Client Website Case Study | Nebi Kurtulus",
      "How I designed and built beauteclinique.net.br for a boutique aesthetics clinic in Rio de Janeiro, with WhatsApp booking in three languages."),
+    ("peritally", "peri-card.png",
+     "Peritally: a private perimenopause tracker for the doctor's visit",
+     "UX research, design and build of an iPhone app: ten-second daily logging, before-and-after dose charts and a one-page doctor report, with every byte kept on the phone.",
+     "Peritally: iOS App UX Case Study | Nebi Kurtulus",
+     "How I researched, designed and built Peritally, a private perimenopause and HRT symptom tracker with a one-page doctor report."),
     ("spare-hour-labs", "shl-card.png",
      "Spare Hour Labs: designing a studio that sells less busywork",
      "Positioning, brand and website for my own automation and web studio for Toronto small businesses, built with AI tools and designed to earn trust before there is proof.",
@@ -61,11 +66,6 @@ CASE_STUDIES = [
      "A macro finder that filters every recipe by calories and protein, mood-based browsing and a three-tier cookbook store on Stripe for my healthy recipe brand.",
      "LeanEats: Recipe Brand & Website Case Study | Nebi Kurtulus",
      "How I designed and built leaneats0.com: a macro finder, mood-based browsing and a cookbook store for a healthy recipe brand."),
-    ("control-center", "auto-card.png",
-     "Control center: see, approve and post across 15 social accounts",
-     "Dashboard and workflow design that brings every account's numbers into one screen and sends each post everywhere after a single approval.",
-     "Control Center: Social Media Automation Case Study | Nebi Kurtulus",
-     "How I designed a control center and an approval-based publishing flow for 15 social accounts with Claude, Windsor.ai, Notion and Make."),
 ]
 
 
