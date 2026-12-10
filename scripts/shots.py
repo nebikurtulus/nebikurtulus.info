@@ -90,7 +90,7 @@ def shoot(page, name, selectors):
 def dismiss_cookies(page):
     # HubSpot's cookie banner: hide it outright so it never shows in a shot or recording.
     try:
-        page.add_style_tag(content="#hs-eu-cookie-confirmation,#hs-banner-parent,#sug{display:none!important}")
+        page.add_style_tag(content="#hs-eu-cookie-confirmation,#hs-banner-parent,#sug{display:none!important} [data-r],[data-reveal]{opacity:1!important;transform:none!important}")
     except Exception:
         pass
     for label in ("Decline", "Reject all"):
