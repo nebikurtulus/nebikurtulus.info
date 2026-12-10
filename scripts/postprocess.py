@@ -13,7 +13,7 @@ COVER_BG = {"shl-card.png": "#10231c", "core-card.png": "#0b0b0b", "lean-card.pn
 # Work card media: slug -> (file prefix, domain). Cards show a looping screen recording in a browser frame.
 SHOTS = {"spare-hour-labs": ("shl", "sparehourlabs.com"), "corelogic": ("core", "corelogic0.com"),
          "leaneats": ("lean", "leaneats0.com"), "peritally": ("peri", "peritally.com"),
-         "beaute-clinique": ("beaute", "beauteclinique.net.br"), "content-engine": ("auto", "corelogic0 · leaneats0")}
+         "beaute-clinique": ("beaute", "beauteclinique.net.br"), "control-center": ("auto", "control center")}
 PORTRAIT = "/images/nebi-portrait.jpg"  # the hero photo, edited to sit on the site's pure black background
 SHOT_HTML = ('<div class="nk-shot"><span class="nk-bar"><i></i><i></i><i></i><em>{domain}</em></span>'
              '<video class="nk-vid" src="/images/{prefix}.mp4" poster="/images/{prefix}-poster.jpg" '
@@ -61,11 +61,11 @@ CASE_STUDIES = [
      "A macro finder that filters every recipe by calories and protein, mood-based browsing and a three-tier cookbook store on Stripe for my healthy recipe brand.",
      "LeanEats: Recipe Brand & Website Case Study | Nebi Kurtulus",
      "How I designed and built leaneats0.com: a macro finder, mood-based browsing and a cookbook store for a healthy recipe brand."),
-    ("content-engine", "auto-card.png",
-     "Content engine: how one person runs two faceless social brands",
-     "A pipeline of Claude skills, Python and AI image and video tools that turns one topic into slides, a voiced video and captions for every platform.",
-     "Content Engine: AI Workflow Automation Case Study | Nebi Kurtulus",
-     "How I automated research, visuals, captions and packaging for two social media brands with Claude skills, Python and AI tools."),
+    ("control-center", "auto-card.png",
+     "Control center: see, approve and post across 15 social accounts",
+     "Dashboard and workflow design that brings every account's numbers into one screen and sends each post everywhere after a single approval.",
+     "Control Center: Social Media Automation Case Study | Nebi Kurtulus",
+     "How I designed a control center and an approval-based publishing flow for 15 social accounts with Claude, Windsor.ai, Notion and Make."),
 ]
 
 
