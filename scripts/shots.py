@@ -11,6 +11,8 @@ SITES = {
     "core": ("https://www.corelogic0.com/", {"archive": ["#films", "#archive", "section:has(input[type=search])"],
                                               "playbook": ["#playbook", "section:has-text('AI Video Studio')"]}),
     "lean": ("https://www.leaneats0.com/", {"finder": ["#finder"], "books": ["#books", "#cookbooks"]}),
+    "beaute": ("https://beauteclinique.net.br/en/", {"treatments": ["#tratamentos"], "about": ["#sobre"], "steps": ["#como"]}),
+    "peri": ("https://peritally.com/", {"privacy": ["#privacy"], "price": ["#price"]}),
 }
 
 # Cover look per brand: background, glow accent, browser bar colour, bar text colour, shadow strength, address shown.
@@ -23,7 +25,7 @@ COVERS = {
 # Screen recordings already made for the Spare Hour Labs site; reused for the work cards.
 VIDEOS = {"core": "https://www.sparehourlabs.com/work/corelogic", "lean": "https://www.sparehourlabs.com/work/leaneats"}
 # Sites with no recording yet get one made here: prefix -> url.
-RECORD = {"shl": "https://www.sparehourlabs.com/"}
+RECORD = {"shl": "https://www.sparehourlabs.com/", "beaute": "https://beauteclinique.net.br/en/", "peri": "https://peritally.com/"}
 
 SCROLL_TOUR = """async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -88,7 +90,7 @@ def shoot(page, name, selectors):
 def dismiss_cookies(page):
     # HubSpot's cookie banner: hide it outright so it never shows in a shot or recording.
     try:
-        page.add_style_tag(content="#hs-eu-cookie-confirmation,#hs-banner-parent{display:none!important}")
+        page.add_style_tag(content="#hs-eu-cookie-confirmation,#hs-banner-parent,#sug{display:none!important}")
     except Exception:
         pass
     for label in ("Decline", "Reject all"):
@@ -140,6 +142,8 @@ def record_scroll(browser, prefix, url):
 
 def make_cover(browser, prefix):
     hero, mobile = out / f"{prefix}-hero.png", out / f"{prefix}-mobile.png"
+    if prefix not in COVERS:
+        return
     if not hero.exists() or not mobile.exists():
         print("cover skipped, missing screenshots for", prefix)
         return

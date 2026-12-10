@@ -12,7 +12,9 @@ CONTENT = pathlib.Path(__file__).resolve().parent.parent / "content"
 COVER_BG = {"shl-card.png": "#10231c", "core-card.png": "#0b0b0b", "lean-card.png": "#efe8da"}
 # Work card media: slug -> (file prefix, domain). Cards show a looping screen recording in a browser frame.
 SHOTS = {"spare-hour-labs": ("shl", "sparehourlabs.com"), "corelogic": ("core", "corelogic0.com"),
-         "leaneats": ("lean", "leaneats0.com")}
+         "leaneats": ("lean", "leaneats0.com"), "peritally": ("peri", "peritally.com"),
+         "beaute-clinique": ("beaute", "beauteclinique.net.br"), "content-engine": ("auto", "corelogic0 · leaneats0")}
+PORTRAIT = "/images/nebi-portrait.jpg"  # the hero photo, edited to sit on the site's pure black background
 SHOT_HTML = ('<div class="nk-shot"><span class="nk-bar"><i></i><i></i><i></i><em>{domain}</em></span>'
              '<video class="nk-vid" src="/images/{prefix}.mp4" poster="/images/{prefix}-poster.jpg" '
              'autoplay muted loop playsinline preload="metadata"></video>'
@@ -34,6 +36,16 @@ REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "COR
 
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
 CASE_STUDIES = [
+    ("peritally", "peri-card.png",
+     "Peritally: a private perimenopause tracker for the doctor's visit",
+     "UX research, design and build of an iPhone app: ten-second daily logging, before-and-after dose charts and a one-page doctor report, with every byte kept on the phone.",
+     "Peritally: iOS App UX Case Study | Nebi Kurtulus",
+     "How I researched, designed and built Peritally, a private perimenopause and HRT symptom tracker with a one-page doctor report."),
+    ("beaute-clinique", "beaute-card.png",
+     "Beauté Clinique: a boutique clinic site that books on WhatsApp",
+     "Competitor research, design and a trilingual build for a one-practitioner aesthetics clinic in Rio, with every page leading to a WhatsApp conversation.",
+     "Beauté Clinique: Client Website Case Study | Nebi Kurtulus",
+     "How I designed and built beauteclinique.net.br for a boutique aesthetics clinic in Rio de Janeiro, with WhatsApp booking in three languages."),
     ("spare-hour-labs", "shl-card.png",
      "Spare Hour Labs: designing a studio that sells less busywork",
      "Positioning, brand and website for my own automation and web studio for Toronto small businesses, built with AI tools and designed to earn trust before there is proof.",
@@ -49,6 +61,11 @@ CASE_STUDIES = [
      "A macro finder that filters every recipe by calories and protein, mood-based browsing and a three-tier cookbook store on Stripe for my healthy recipe brand.",
      "LeanEats: Recipe Brand & Website Case Study | Nebi Kurtulus",
      "How I designed and built leaneats0.com: a macro finder, mood-based browsing and a cookbook store for a healthy recipe brand."),
+    ("content-engine", "auto-card.png",
+     "Content engine: how one person runs two faceless social brands",
+     "A pipeline of Claude skills, Python and AI image and video tools that turns one topic into slides, a voiced video and captions for every platform.",
+     "Content Engine: AI Workflow Automation Case Study | Nebi Kurtulus",
+     "How I automated research, visuals, captions and packaging for two social media brands with Claude skills, Python and AI tools."),
 ]
 
 
@@ -116,6 +133,22 @@ def edit_home(soup):
         if para is not None:
             para.string = text
         first.insert_before(card)
+
+    # Airbnb goes to the end of the work list.
+    boxes = soup.select(".project-box")
+    for box in boxes:
+        if box.find("a", href=re.compile(r"airbnb", re.I)) and box is not boxes[-1]:
+            boxes[-1].insert_after(box.extract())
+            break
+
+    # Selected work first, "Currently building" after it.
+    wip = soup.select_one(".wip-section-2")
+    work = soup.select_one(".section-3")
+    if wip is not None and work is not None:
+        block = wip
+        while block.parent is not None and block.parent.name == "section" and len(block.parent.find_all(recursive=False)) == 1:
+            block = block.parent
+        work.insert_after(block.extract())
 
 
 RESUME = "/Nebi_Kurtulus_Resume.pdf"
@@ -217,6 +250,12 @@ for page in root.rglob("*.html"):
         text.replace_with(text.replace(" on Etsy and Gumroad", ""))
 
     add_resume_link(soup)
+
+    # New hero portrait on a pure black background.
+    for img in soup.find_all("img", src=re.compile(r"photo-3\.jpg")):
+        img["src"] = PORTRAIT
+        img.attrs.pop("srcset", None)
+        img.attrs.pop("sizes", None)
 
     if page.name == "index.html" and page.parent == root:
         edit_home(soup)
