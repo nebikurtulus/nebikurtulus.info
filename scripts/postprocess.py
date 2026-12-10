@@ -18,7 +18,7 @@ PORTRAIT = "/images/nebi-portrait.jpg"  # the hero photo, edited to sit on the s
 SHOT_HTML = ('<div class="nk-shot"><span class="nk-bar"><i></i><i></i><i></i><em>{domain}</em></span>'
              '<video class="nk-vid" src="/images/{prefix}.mp4" poster="/images/{prefix}-poster.jpg" '
              'autoplay muted loop playsinline preload="metadata"></video>'
-             '<span class="nk-live"><span></span>Live site \u00b7 {domain}</span></div>')
+             '<span class="nk-live"><span{dot}></span>{label}</span></div>')
 SHOT_CSS = """<style>
 .nk-shot{position:relative;width:100%;max-height:100%;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
  background:#0f1a16;box-shadow:0 30px 70px -30px rgba(0,0,0,.75)}
@@ -125,7 +125,10 @@ def edit_home(soup):
             prefix, domain = SHOTS[slug]
             img["style"] = "background:#10201c;display:flex;align-items:center;justify-content:center;padding:16px"
             img.clear()
-            img.append(BeautifulSoup(SHOT_HTML.format(prefix=prefix, domain=domain), "html.parser"))
+            private = slug == "control-center"  # an owner-only internal app, not a public site
+            label = "Private app \u00b7 owner only" if private else f"Live site \u00b7 {domain}"
+            dot = ' style="background:#f2b544;box-shadow:0 0 0 3px rgba(242,181,68,.25)"' if private else ""
+            img.append(BeautifulSoup(SHOT_HTML.format(prefix=prefix, domain=domain, label=label, dot=dot), "html.parser"))
         heading = card.find(["h2", "h3"])
         if heading is not None:
             heading.string = title
