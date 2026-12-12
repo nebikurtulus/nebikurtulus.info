@@ -38,9 +38,9 @@ REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "COR
 CASE_STUDIES = [
     ("control-center", "auto-card.png",
      "Control Center: one dashboard to measure and publish across every account",
-     "A web app I designed and built for four brands: every account's numbers on one screen, advice from my own posts, and one approval to post everywhere.",
+     "A web app I designed and built for five brands: every account's numbers on one screen, advice from my own posts, and one approval to post everywhere.",
      "Control Center: Social Media Dashboard Case Study | Nebi Kurtulus",
-     "How I designed and built Control Center, a dashboard and publishing tool for four brands across YouTube, Instagram, Facebook and TikTok."),
+     "How I designed and built Control Center, a dashboard and publishing tool for five brands across YouTube, Instagram, Facebook and TikTok."),
     ("beaute-clinique", "beaute-card.png",
      "Beauté Clinique: a boutique clinic site that puts one specialist first",
      "Competitor research, design and a trilingual build that helps a one-practitioner aesthetics clinic stand out from the chains on its street.",
@@ -266,6 +266,7 @@ for page in root.rglob("*.html"):
             soup.head.append(BeautifulSoup(SHOT_CSS, "html.parser"))
 
     out = str(soup)
+    out = re.sub(r"(©\s*(?:Nebi Kurtulus\s*)?)20(?:1\d|2[0-5])", r"\g<1>2026", out)  # footer year from the old template
     out = out.replace("</head>", BADGE_CSS + "</head>", 1)
     page.write_text(out, encoding="utf-8")
     print("cleaned", page)
