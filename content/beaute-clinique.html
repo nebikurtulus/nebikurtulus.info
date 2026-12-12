@@ -1,13 +1,13 @@
 <div class="ll-wrap">
   <div class="ll-eyebrow">Client website, Spare Hour Labs</div>
   <h1 class="ll-title">Beauté Clinique: a boutique clinic site that puts one specialist ahead of the chains</h1>
-  <p class="ll-lead">Beauté Clinique is a one-practitioner regenerative aesthetics clinic. Through my studio Spare Hour Labs I researched the market, designed and built beauteclinique.net.br in three languages, with one goal: make a small, personal practice look more trustworthy than the big chains around it.</p>
+  <p class="ll-lead">Beauté Clinique is a one-practitioner regenerative aesthetics clinic in Tijuca, Rio de Janeiro. Through my studio Spare Hour Labs I researched the market, then designed and built beauteclinique.net.br in four languages, with one goal: make a small, personal practice look more trustworthy than the big chains around it, and turn a visit into a booked consultation.</p>
   <div class="ll-frame"><img class="ll-img" src="/images/beaute-hero.png" alt="Beauté Clinique homepage in English" loading="lazy"></div>
   <div class="ll-meta">
     <div><div class="ll-meta-k">Role</div><div class="ll-meta-v">Researcher, designer and builder (Spare Hour Labs)</div></div>
     <div><div class="ll-meta-k">Client</div><div class="ll-meta-v">Bianca Rodrigues, founder of Beauté Clinique</div></div>
-    <div><div class="ll-meta-k">Tools</div><div class="ll-meta-v">Claude, HTML/CSS/JS</div></div>
-    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Competitor research, wireframes, visual design, trilingual site</div></div>
+    <div><div class="ll-meta-k">Tools</div><div class="ll-meta-v">Claude, HTML/CSS/JS, GitHub Pages, Simples Agenda, Google Business Profile</div></div>
+    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Competitor research, wireframes, design system, four-language site, online booking, Google profile clean-up</div></div>
   </div>
 
   <div class="ll-sec">
@@ -27,35 +27,59 @@
   <div class="ll-sec">
     <div class="ll-num">03 / Structure</div>
     <h2 class="ll-h2">Nine questions, in the order people ask them</h2>
-    <p class="ll-p">I wireframed the page as the questions a nervous first-time client asks, one section each: who is this and where, can I trust her, is there a treatment for me, how does it work, who will look after me, what do others say, what does it cost, where and when, and finally a last call to book. The treatments are grouped by what people want to care for, Face, Body and Hair, rather than by technical procedure names.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/beaute-treatments.png" alt="Treatments grouped into Face, Body and Hair" loading="lazy"></div>
+    <p class="ll-p">I wireframed the page as the questions a nervous first-time client asks, one section each: who is this and where, can I trust her, is there a treatment for me, how does it work, who will look after me, what do others say, what does it cost, where and when, and finally a last call to book.</p>
+    <p class="ll-p">The treatment list comes straight from Bianca: 24 services in three families, facial aesthetics, facial harmonization and body aesthetics. Every service is a button. Tapping one opens WhatsApp with a message already written for that treatment, so a client never has to work out what to say, and Bianca knows what they want before she replies.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/beaute-treatments.png" alt="Treatments in three families, each one a button that opens WhatsApp" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">04 / Visual design</div>
     <h2 class="ll-h2">Warm, calm and unmistakably personal</h2>
     <p class="ll-p">The look takes its cues from the clinic itself: cream walls, gold details and the B monogram on the reception wall. A light serif carries the headlines, with a clean sans for reading, in deep cocoa and warm gold. Bianca's portrait sits in an arch that echoes the clinic's mirror, and her own words, "Your face deserves a plan, not just a procedure", introduce the about section.</p>
+    <p class="ll-p">Every colour is named by its job and checked against its background. Gold is kept for decoration only; text uses a darker gold that passes WCAG AA contrast.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/beaute-about.png" alt="About section with Bianca's portrait and quote" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">05 / Three languages</div>
-    <h2 class="ll-h2">One site, three languages</h2>
-    <p class="ll-p">The site launches in three languages for local and international clients. A small banner offers the visitor's own language on first visit, and each version has its own address so search engines can find it.</p>
+    <div class="ll-num">05 / The space</div>
+    <h2 class="ll-h2">Show the room, not the needle</h2>
+    <p class="ll-p">Since before-and-after photos are restricted, the clinic itself had to do the reassuring. Bianca sent new photos of the space; I kept only the two that felt calm and private, the treatment room and the reception with her monogram on the wall, and left out the corridor shots that made the clinic look smaller.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/beaute-space.png" alt="Treatment room and reception of Beauté Clinique" loading="lazy"></div>
+  </div>
+
+  <div class="ll-sec">
+    <div class="ll-num">06 / Four languages</div>
+    <h2 class="ll-h2">One site, four languages, one quiet switch</h2>
+    <p class="ll-p">The site is in Portuguese, English, Spanish and French, each with its own address so search engines can find it. The first release showed a banner offering the visitor's language; it covered the page on phones, so I replaced it with a single "PT ▾" menu in the header that lists all four languages by name. Screen readers hear the full language name, while sighted visitors see a short code.</p>
     <div class="ll-frame" style="background:transparent"><img class="ll-img" src="/images/beaute-mobile.png" alt="Beauté Clinique on a phone" loading="lazy" style="display:block;max-width:340px;margin:0 auto;border-radius:24px"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">06 / What's next</div>
-    <h2 class="ll-h2">Online booking</h2>
-    <p class="ll-p">Today, visitors contact the clinic directly from any page. The next release adds online booking, so a new client can pick a treatment and a time slot without waiting for a reply.</p>
+    <div class="ll-num">07 / Online booking</div>
+    <h2 class="ll-h2">Booking without building a booking system</h2>
+    <p class="ll-p">Bianca already runs her calendar in Simples Agenda. Building a new system would have meant moving her whole practice, so instead I switched on its online booking and connected it to the site. Clients can book only a first consultation, facial or body, at least 24 hours ahead, so Bianca still plans every treatment herself after meeting the client. Existing appointments block their slots automatically.</p>
+    <p class="ll-p">Along the way I found why her automatic WhatsApp reminders had never been sent since October: the number linked to the scheduler had been disconnected. That fix is now on Bianca's side.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/beaute-steps.png" alt="How it works: consultation, personalized plan, follow-up" loading="lazy"></div>
   </div>
 
   <div class="ll-sec">
-    <div class="ll-num">07 / Reflection</div>
+    <div class="ll-num">08 / Beyond the site</div>
+    <h2 class="ll-h2">Making the clinic findable</h2>
+    <p class="ll-p">A site nobody finds does not help. I linked it from the clinic's Google Business Profile, corrected the Instagram link and added the Saturday hours, so the same details appear on Google, on the site and in the booking page.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/beaute-where.png" alt="Address, opening hours, online booking and WhatsApp" loading="lazy"></div>
+  </div>
+
+  <div class="ll-sec">
+    <div class="ll-num">09 / Testing</div>
+    <h2 class="ll-h2">Checked on the devices people actually use</h2>
+    <p class="ll-p">I ran automated accessibility audits on phones in all four languages and on desktop, with no violations, plus a heuristic review. Testing on a real iPhone after launch caught one thing the audits could not: phones kept an old copy of the style sheet after an update and showed a broken menu. Each style and script file now carries a version number, so every update reaches visitors straight away.</p>
+  </div>
+
+  <div class="ll-sec">
+    <div class="ll-num">10 / Reflection</div>
     <h2 class="ll-h2">Sell the person, not the procedure</h2>
-    <p class="ll-p">The chains compete on price and promotions. A one-practitioner clinic cannot win that game, but it can win on trust. Putting Bianca's face, words and own clinic at the centre of every section, and following the advertising rules instead of copying the chains, gave the site a reason to exist on a street full of competitors.</p>
+    <p class="ll-p">The chains compete on price and promotions. A one-practitioner clinic cannot win that game, but it can win on trust. Putting Bianca's face, words and own clinic at the centre of every section, following the advertising rules instead of copying the chains, and connecting the tools she already uses instead of replacing them, gave the site a reason to exist on a street full of competitors.</p>
+    <p class="ll-p">Next I will measure what the site brings in, WhatsApp messages and online bookings, and add the results here.</p>
     <div class="ll-chips"><a class="ll-chip w-inline-block" href="https://beauteclinique.net.br/en/" target="_blank" rel="noopener"><div>Visit beauteclinique.net.br →</div></a></div>
   </div>
 </div>

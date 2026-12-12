@@ -11,7 +11,7 @@ SITES = {
     "core": ("https://www.corelogic0.com/", {"archive": ["#films", "#archive", "section:has(input[type=search])"],
                                               "playbook": ["#playbook", "section:has-text('AI Video Studio')"]}),
     "lean": ("https://www.leaneats0.com/", {"finder": ["#finder"], "books": ["#books", "#cookbooks"]}),
-    "beaute": ("https://beauteclinique.net.br/en/", {"treatments": ["#tratamentos"], "about": ["#sobre"], "steps": ["#como"]}),
+    "beaute": ("https://beauteclinique.net.br/en/", {"treatments": ["#tratamentos"], "about": ["#sobre"], "space": [".sp"], "steps": ["#como"], "where": ["#onde"]}),
     "peri": ("https://peritally.com/", {"privacy": ["#privacy"], "price": ["#price"]}),
 }
 
