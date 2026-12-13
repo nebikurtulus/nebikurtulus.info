@@ -91,6 +91,61 @@ def build_case_study(slug, title, description):
     (root / f"{slug}.html").write_text(str(soup), encoding="utf-8")
 
 
+SITE = "https://nebikurtulus.info"
+EMAIL = "nebi.kurtuluss@gmail.com"  # the address on the public resume
+LINKEDIN = "https://www.linkedin.com/in/nebi-kurtulus/"
+HOME_TITLE = "Nebi Kurtulus: Product Designer Who Builds with AI | Toronto"
+HOME_DESC = ("Product designer in Toronto who designs products and builds them with AI: a publishing dashboard for five brands, "
+             "an iPhone health app, client websites and UX research case studies.")
+MORE_CSS = """<style>
+.nk-more{grid-column:1/-1;width:100%;display:flex;align-items:center;gap:18px;margin:28px 0 4px;color:#fff;
+ font:600 14px/1 Montserrat,Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.nk-more:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.18)}
+.nk-mail{margin:22px 0 0;color:#fff;font:400 16px/1.5 Montserrat,Inter,Arial,sans-serif}
+.nk-mail a{color:#fabc05;text-decoration:underline}
+</style>"""
+CONTACT_JS = """<script>
+document.addEventListener('DOMContentLoaded',function(){var f=document.getElementById('email-form-2');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var v=function(n){var el=f.elements[n];return el?el.value.trim():''};
+var name=(v('name')+' '+v('Last-Name')).trim();
+var body=v('Business-2')+'\n\n'+name+'\n'+v('Email');
+location.href='mailto:%s?subject='+encodeURIComponent('Portfolio contact from '+name)+'&body='+encodeURIComponent(body);});});
+</script>""" % EMAIL
+
+
+def set_meta(soup, title, description):
+    if soup.title:
+        soup.title.string = title
+    for meta in soup.find_all("meta"):
+        key = meta.get("name") or meta.get("property") or ""
+        if key in ("description", "og:description", "twitter:description"):
+            meta["content"] = description
+        if key in ("og:title", "twitter:title"):
+            meta["content"] = title
+
+
+def fix_contact(soup):
+    """The Webflow form has no backend off Webflow: open the visitor's mail app with the message, and show the address."""
+    form = soup.find("form", id="email-form-2")
+    if form is None:
+        return
+    for attr in [a for a in form.attrs if a.startswith("data-wf")]:
+        del form[attr]
+    wrap = form.find_parent(class_="w-form")
+    if wrap is not None:
+        wrap["class"] = [c for c in wrap["class"] if c != "w-form"]  # keeps Webflow's script from taking over the submit
+        for box in wrap.select(".w-form-done, .w-form-fail"):
+            box.decompose()
+    btn = form.find("input", type="submit")
+    if btn is not None:
+        btn["value"] = "SEND EMAIL"
+        btn.attrs.pop("data-wait", None)
+    form.insert_after(BeautifulSoup(
+        f'<p class="nk-mail">Or email me directly: <a href="mailto:{EMAIL}">{EMAIL}</a></p>', "html.parser"))
+    if soup.body is not None:
+        soup.body.append(BeautifulSoup(CONTACT_JS, "html.parser"))
+
+
 def edit_home(soup):
     """Home page: drop e-book and Etsy cards from Currently building, add the Spare Hour Labs case study."""
     cards = soup.select(".wip-card-2")
@@ -143,6 +198,23 @@ def edit_home(soup):
         if box.find("a", href=re.compile(r"airbnb", re.I)) and box is not boxes[-1]:
             boxes[-1].insert_after(box.extract())
             break
+
+    # Four lead case studies, then the rest under "More work": hiring teams read two or three, so the strongest go first.
+    def box_for(pattern):
+        for b in soup.select(".project-box"):
+            if b.find("a", href=re.compile(pattern, re.I)):
+                return b
+        return None
+    peri, shouldice, rest = box_for(r"/peritally"), box_for(r"shouldice"), box_for(r"/spare-hour-labs")
+    if peri is not None and shouldice is not None:
+        peri.insert_after(shouldice.extract())
+    if rest is not None and soup.select_one(".nk-more") is None:
+        rest.insert_before(BeautifulSoup('<div class="nk-more"><span>More work</span></div>', "html.parser"))
+
+    # Hero line and page title say what the work shows: a designer who also builds with AI.
+    for text in soup.find_all(string=re.compile(r"Design systems and hands-on AI")):
+        text.replace_with("Product designer in Toronto. I design products and build them with AI.")
+    set_meta(soup, HOME_TITLE, HOME_DESC)
 
     # Selected work first, "Currently building" after it.
     wip = soup.select_one(".wip-section-2")
@@ -254,6 +326,22 @@ for page in root.rglob("*.html"):
 
     add_resume_link(soup)
 
+    # Leftovers from the old template: a fallback box with a placeholder link, a dead Behance profile, an old LinkedIn address.
+    for el in soup.select("#fallback-message"):
+        el.decompose()
+    for a in soup.find_all("a", href=re.compile(r"behance\.net", re.I)):
+        a.decompose()
+    for a in soup.find_all("a", href=re.compile(r"linkedin\.com/in/", re.I)):
+        a["href"] = LINKEDIN
+    for span in soup.select("#current-year"):
+        span.string = "2026"
+    fix_contact(soup)
+    # Link previews (LinkedIn, Slack, iMessage) need an image.
+    if soup.head is not None and not soup.head.find("meta", property="og:image"):
+        for tag in (f'<meta property="og:image" content="{SITE}/images/og.jpg"/>',
+                    f'<meta name="twitter:image" content="{SITE}/images/og.jpg"/>'):
+            soup.head.append(BeautifulSoup(tag, "html.parser"))
+
     # New hero portrait on a pure black background.
     for img in soup.find_all("img", src=re.compile(r"photo-3\.jpg")):
         img["src"] = PORTRAIT
@@ -267,6 +355,6 @@ for page in root.rglob("*.html"):
 
     out = str(soup)
     out = re.sub(r"(©\s*(?:Nebi Kurtulus\s*)?)20(?:1\d|2[0-5])", r"\g<1>2026", out)  # footer year from the old template
-    out = out.replace("</head>", BADGE_CSS + "</head>", 1)
+    out = out.replace("</head>", BADGE_CSS + MORE_CSS + "</head>", 1)
     page.write_text(out, encoding="utf-8")
     print("cleaned", page)
