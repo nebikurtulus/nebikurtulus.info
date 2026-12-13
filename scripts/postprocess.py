@@ -94,8 +94,8 @@ def build_case_study(slug, title, description):
 SITE = "https://nebikurtulus.info"
 EMAIL = "nebi.kurtuluss@gmail.com"  # the address on the public resume
 LINKEDIN = "https://www.linkedin.com/in/nebi-kurtulus/"
-HOME_TITLE = "Nebi Kurtulus: Product Designer Who Builds with AI | Toronto"
-HOME_DESC = ("Product designer in Toronto who designs products and builds them with AI: a publishing dashboard for five brands, "
+HOME_TITLE = "Nebi Kurtulus: Creative Technologist | Design, Generative AI & AI-Built Products | Toronto"
+HOME_DESC = ("Creative technologist in Toronto with a product design background, designing products and building them with AI: a publishing dashboard for five brands, "
              "an iPhone health app, client websites and UX research case studies.")
 MORE_CSS = """<style>
 .nk-more{grid-column:1/-1;width:100%;display:flex;align-items:center;gap:18px;margin:28px 0 4px;color:#fff;
@@ -213,7 +213,7 @@ def edit_home(soup):
 
     # Hero line and page title say what the work shows: a designer who also builds with AI.
     for text in soup.find_all(string=re.compile(r"Design systems and hands-on AI")):
-        text.replace_with("Product designer in Toronto. I design products and build them with AI.")
+        text.replace_with("Creative technologist in Toronto. I design products and build them with AI.")
     set_meta(soup, HOME_TITLE, HOME_DESC)
 
     # Selected work first, "Currently building" after it.
@@ -336,6 +336,10 @@ for page in root.rglob("*.html"):
     for span in soup.select("#current-year"):
         span.string = "2026"
     fix_contact(soup)
+    # Pages still carrying the old template title get the current one.
+    if soup.title and soup.title.string and "UX/UI Designer" in soup.title.string:
+        name = {"about.html": "About | ", "contact.html": "Contact | "}.get(page.name, "")
+        set_meta(soup, name + HOME_TITLE, HOME_DESC)
     # Link previews (LinkedIn, Slack, iMessage) need an image.
     if soup.head is not None and not soup.head.find("meta", property="og:image"):
         for tag in (f'<meta property="og:image" content="{SITE}/images/og.jpg"/>',
