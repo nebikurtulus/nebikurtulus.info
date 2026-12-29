@@ -306,7 +306,9 @@ FILM_JS = """<script>
 function num(s){return parseInt(String(s).replace(/[^0-9]/g,''),10)||0}
 function run(el,to,ms){var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,from=el.shown||0,t0=performance.now();el.token=(el.token||0)+1;var me=el.token;
  if(calm){el.shown=to;el.textContent=to.toLocaleString('en-US');return}
- (function step(t){if(me!==el.token)return;var k=Math.min(1,Math.max(0,(t-t0)/ms)),v=Math.round(from+(to-from)*(1-Math.pow(1-k,4)));el.shown=v;el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)})(t0)}
+ (function step(t){if(me!==el.token)return;var k=Math.min(1,Math.max(0,(t-t0)/ms)),v=Math.round(from+(to-from)*(1-Math.pow(1-k,4)));el.shown=v;el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)})(t0);
+ // Where frames do not run (crawlers, background tabs) the real number must still land.
+ setTimeout(function(){if(me===el.token&&el.shown!==to){el.token++;el.shown=to;el.textContent=to.toLocaleString('en-US')}},ms+400)}
 (function(){var els=[].slice.call(document.querySelectorAll('.nk-count,.nk-n'));if(!els.length)return;
  els.forEach(function(e){e.nk=num(e.textContent)});
  var io=new IntersectionObserver(function(list){list.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);x.target.seen=true;run(x.target,x.target.nk,x.target.classList.contains('nk-count')?2200:1200)})},{threshold:.3});
