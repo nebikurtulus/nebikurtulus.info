@@ -29,8 +29,8 @@ SHOT_CSS = """<style>
 .nk-bar em{margin-left:12px;flex:0 1 260px;height:20px;border-radius:6px;background:rgba(255,255,255,.07);color:#cfd8d4;
  font:500 11px/20px Inter,Arial,sans-serif;font-style:normal;text-align:center}
 .nk-vid{display:block;width:100%;aspect-ratio:16/10;min-height:0;flex:0 1 auto;object-fit:cover;object-position:top}
-.nk-live{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;
- background:rgba(16,32,28,.82);backdrop-filter:blur(6px);color:#fff;font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.02em}
+.nk-shot .nk-live{position:static;border-radius:0;flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#1d2a26;color:#fff;font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.02em}
+a.img-wrapper,a.img-wrapper:hover{text-decoration:none}
 .nk-live span{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
 </style>"""
 REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "CORELOGIC", "LEANEATS")
@@ -210,6 +210,9 @@ def edit_home(soup):
                      else f"Live site \u00b7 {domain}")
             dot = ' style="background:#f2b544;box-shadow:0 0 0 3px rgba(242,181,68,.25)"' if private else ""
             img.append(BeautifulSoup(SHOT_HTML.format(prefix=prefix, domain=domain, label=label, dot=dot), "html.parser"))
+            if private:  # the app changes often, so its card is a current screenshot, not a recording
+                vid = img.select_one(".nk-vid")
+                vid.replace_with(BeautifulSoup(f'<img class="nk-vid" src="/images/{prefix}-poster.jpg" alt="Control Center: the Today screen with the newest posts" loading="lazy">', "html.parser"))
         heading = card.find(["h2", "h3"])
         if heading is not None:
             heading.string = title
