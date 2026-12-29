@@ -1,90 +1,109 @@
+<style>
+.cc-stage{position:relative;margin:0 0 34px;padding:0 0 70px}
+.cc-win{border-radius:16px;overflow:hidden;border:1px solid #2b2b2b;background:#111}.cc-win img,.cc-ph img{display:block;width:100%;height:auto}
+.cc-ph{border-radius:34px;overflow:hidden;border:7px solid #1d1d1d;outline:1px solid #3a3a3a;background:#111;width:100%;max-width:290px}
+.cc-stage .cc-ph{position:absolute;right:3%;bottom:0;width:21%;border-width:5px;border-radius:26px}
+.cc-row{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:60px;align-items:center}.cc-row.flip{grid-template-columns:290px minmax(0,1fr)}.cc-row.flip .cc-ph{order:-1}
+.cc-row .ll-p:last-child{margin-bottom:0}
+.cc-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;margin:0 0 30px}
+.cc-nums div{padding:24px 18px 22px 0}.cc-nums div+div{padding-left:18px;border-left:1px solid #2a2a2a}
+.cc-nums b{display:block;font:700 32px/1.1 Montserrat,Arial,sans-serif;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cc-nums b.nk-n{color:#fabd05}.cc-nums span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:#bdbdbd}
+.cc-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 28px;padding:0;list-style:none}
+.cc-flow li{border:1px solid #2b2b2b;border-radius:14px;padding:20px 18px;background:#0e0e0e;margin:0}.cc-flow b{display:block;color:#fff;font-size:17px;margin:8px 0 6px;line-height:1.3}.cc-flow i{font-style:normal;color:#fabd05;font-weight:700;font-size:14px}.cc-flow span{font-size:15px;line-height:1.5;color:#cfcfcf}
+.cc-cap{font-size:14px;line-height:1.5;color:#9d9d9d;margin:12px 0 0}
+.cc-only-m{display:none}
+@media(max-width:991px){.cc-row,.cc-row.flip{grid-template-columns:1fr;gap:30px;justify-items:center}.cc-row>div:not(.cc-ph){width:100%}.cc-row.flip .cc-ph{order:0}.cc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.cc-stage{padding:0;display:flex;justify-content:center}.cc-stage .cc-win,.cc-only-d{display:none}.cc-only-m{display:flex;justify-content:center;margin:0 0 24px}.cc-stage .cc-ph{position:static;width:100%;max-width:300px;border-width:7px;border-radius:34px}
+.cc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-nums div:nth-child(3){padding-left:0;border-left:0}.cc-nums div:nth-child(n+3){border-top:1px solid #2a2a2a}.cc-nums b{font-size:25px}.cc-flow{grid-template-columns:1fr}}
+</style>
 <div class="ll-wrap">
-  <div class="ll-eyebrow">Internal tool, dashboard design and automation</div>
-  <h1 class="ll-title">Control Center: one dashboard to measure, learn from and publish to every account</h1>
-  <p class="ll-lead">I run five brands, CoreLogic, LeanEats, Capyzest, Peritally and Spare Hour Labs, across 17 accounts on YouTube, Instagram, Facebook and TikTok, plus their websites. Checking every account one by one took hours and I noticed problems late. With Claude as my engineering partner, I designed and built Control Center: a private web app that collects every account's numbers five times a day, tells me what is working, and sends one video to every account only after I approve it.</p>
-  <div class="ll-frame"><img class="ll-img" src="/images/cc/today.jpg" alt="Today, the first screen of Control Center on 29 December 2026: the newest posts, each against what is normal for its account" loading="lazy"></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:34px 0 8px">
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">6.4M</div><div style="font-size:14px;opacity:.75;margin-top:6px">views on the posts of the last 180 days (24 December 2026)</div></div>
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">503</div><div style="font-size:14px;opacity:.75;margin-top:6px">posts compared to find what works</div></div>
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">2 clicks</div><div style="font-size:14px;opacity:.75;margin-top:6px">to send one video to every account, after review</div></div>
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">~4 h</div><div style="font-size:14px;opacity:.75;margin-top:6px">saved every week, from my own task times</div></div>
+  <div class="ll-eyebrow">Internal tool, automation and AI</div>
+  <h1 class="ll-title">Control Center: five brands, 17 accounts, one screen</h1>
+  <p class="ll-lead">I run five brands on YouTube, Instagram, Facebook and TikTok. I designed and built the tool that runs them: it collects the numbers by itself, says what needs me today, and publishes everywhere only after I approve.</p>
+
+  <div class="cc-stage"><div class="cc-win"><img src="/images/panel/d-today.webp" alt="Today, the first screen: the newest posts, each against what is normal for its account"></div><div class="cc-ph"><img src="/images/panel/m-today.webp" alt="The same screen on a phone"></div></div>
+
+  <div class="cc-nums">
+    <div><b class="nk-n" data-live="total">6,490,784</b><span>views on the posts of the last 180 days, live from the tool</span></div>
+    <div><b data-live="accounts">17</b><span>accounts checked by themselves, five times a day</span></div>
+    <div><b>516</b><span>posts compared to find what works</span></div>
+    <div><b>~4 h</b><span>saved a week, from my own task times</span></div>
   </div>
-  <div class="ll-meta">
+  <div class="ll-meta" style="border-top:0;padding-top:0;margin-top:0">
     <div><div class="ll-meta-k">Role</div><div class="ll-meta-v">Product owner and designer, built with Claude</div></div>
-    <div><div class="ll-meta-k">Scope</div><div class="ll-meta-v">5 brands, 17 accounts on YouTube, Instagram, Facebook and TikTok, plus 4 websites</div></div>
-    <div><div class="ll-meta-k">Stack</div><div class="ll-meta-v">Google Apps Script, Google Sheets, YouTube Data API, Meta Graph API, TikTok API, Cloudflare Pages and analytics, Figma</div></div>
-    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Dashboard, insights, live alerts, ideas, publishing queue, MCP connector, phone view, PDF report, weekly email, design system in Figma</div></div>
+    <div><div class="ll-meta-k">Status</div><div class="ll-meta-v">In daily use, private to my account</div></div>
+    <div><div class="ll-meta-k">Built on</div><div class="ll-meta-v">Google Apps Script, Cloudflare, YouTube, Meta and TikTok APIs, an MCP server</div></div>
   </div>
 
   <div class="ll-sec">
     <div class="ll-num">01 / The problem</div>
     <h2 class="ll-h2">A dozen logins to answer one question</h2>
-    <p class="ll-p">"How are things going?" meant opening every account on every platform. I could not see at a glance which account was growing and which had stalled. The same video was uploaded to each account by hand, and I found out about a post that never went out, or an account that had gone quiet, days later.</p>
-    <div class="ll-hmw">How might one screen show what needs attention today, and one approval send a post everywhere, without anything going live behind my back?</div>
+    <p class="ll-p">"How are things going?" meant opening every account on every platform. The same video was uploaded by hand to each one. When a post failed or an account went quiet, I found out days later.</p>
+    <div class="ll-hmw">How might one screen show what needs me today, and one approval send a post everywhere, without anything going live behind my back?</div>
   </div>
-  <div class="ll-sec">
-    <div class="ll-num">02 / The brief</div>
-    <h2 class="ll-h2">Rules first, tools second</h2>
-    <p class="ll-p">I started with a written brief: every account, site and app in scope, what the first screen must answer, and what the tool must never do. Never show a made-up number; if data does not arrive, leave it empty and say why. Never post without my approval. Build one step at a time and check each number against the platform's own analytics.</p>
-  </div>
+
+  <div class="ll-sec"><div class="cc-row"><div>
+    <div class="ll-num">02 / Today</div>
+    <h2 class="ll-h2">It watches, so I don't have to</h2>
+    <p class="ll-p">Every new post is followed for two days and counted every 15 minutes. "Good" means good for that account: each post is placed against what is normal there, so an account with 700 followers and one with 7,000 can be read side by side.</p>
+    <p class="ll-p">When a post takes off or a connection breaks, my phone gets a message. Three a day at most and none at night, because an alert that cries wolf gets switched off.</p>
+  </div><div class="cc-ph"><img src="/images/panel/m-post.webp" alt="One post opened: its views on each platform next to the last 18 posts of that account" loading="lazy"></div></div></div>
+
   <div class="ll-sec">
     <div class="ll-num">03 / Overview</div>
-    <h2 class="ll-h2">Seven numbers, then what needs attention</h2>
-    <p class="ll-p">The overview opens with a row of cards, from followers to website visits, each with a small trend line and its change against the previous period. Filters for period, brand and platform sit above, and every number, the chart and the PDF report follow them, so the same screen answers "how is LeanEats doing on Instagram this month?". Below, "Needs attention" lists accounts whose views dropped, accounts that have gone quiet and connections about to expire, each with one next step.</p>
-    <p class="ll-p">The comparisons are deliberately strict. A change is only shown when the accounts measured in both periods carry at least 90 percent of the total; otherwise the card says there is not enough history to compare. A website that is not set up yet says exactly that, rather than showing a zero.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/light-overview.jpg" alt="Overview on 23 December 2026: followers, views, posts and website visits across all brands" loading="lazy"></div>
+    <h2 class="ll-h2">Where the views really come from</h2>
+    <p class="ll-p">The first version opened with a wall of numbers. This one opens with the answer: one account brings almost half of all views. And when a number was only partly measured, the screen says so. It never fills a gap with a guess.</p>
+    <div class="cc-win cc-only-d"><img src="/images/panel/d-overview.webp" alt="Overview: a map of all views by account, with the main numbers under it" loading="lazy"></div>
+    <div class="cc-only-m"><div class="cc-ph"><img src="/images/panel/m-overview.webp" alt="Overview on a phone: a map of all views by account" loading="lazy"></div></div>
   </div>
+
   <div class="ll-sec">
     <div class="ll-num">04 / Insights</div>
-    <h2 class="ll-h2">What my own posts say about what works</h2>
-    <p class="ll-p">Numbers alone do not say what to do next. Insights compares every stored post with the typical (median) post of its own account, so an account with 300 followers and one with 6,700 can be read side by side, and one viral post does not pull the scale up. It turns the result into plain advice, and a note states its limits: these are patterns in my own posts, not proof of cause.</p>
-    <p class="ll-p">The current read, from 503 posts: one LeanEats post did 1,009 times the typical post of its account, so the advice is a follow-up on the same topic. Posting more is not the same as more views: the account that posts 10.4 times a week gets 862 views on a typical post, while one that posts 5 times a week gets 3,660. The advice is worked out brand by brand, because pooled together the brands cancel each other out: morning posts do 0.8 times the usual overall, but 1.4 times on LeanEats.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/insights-brand.jpg" alt="What to do next: the strongest advice for each brand, from 503 posts" loading="lazy"></div>
-    <p class="ll-p"><strong>What I changed after using it.</strong> The first day and time charts used bars that all started at zero, so the difference between 0.8 and 1.1 was hard to see. Now every bar starts at the line for a typical post and grows right when a group does better and left when it does worse.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/insights-bars.jpg" alt="Best day and best time to post, from 501 posts: bars grow right or left of the line for a typical post" loading="lazy"></div>
-    <p class="ll-p">Any post opens a detail panel with a one-sentence verdict, a next step, and how long people watched. A post that held viewers but got few views is flagged for a new title; one that was seen a lot but lost viewers early is flagged for a tighter opening.</p>
-    <div class="ll-frame" style="max-width:560px"><img class="ll-img" src="/images/cc/post-detail.jpg" alt="Post detail: verdict and next step, views against the usual for the account, watch time and what may explain the result" loading="lazy"></div>
+    <h2 class="ll-h2">From numbers to one clear next step</h2>
+    <p class="ll-p">Comparing 516 of my own posts gave me an answer I could use: on one account, reels where fewer than 25% of viewers left in the first seconds typically got 20,994 views. Where more than half left, 310. So the advice is not "post more", it is "work on the opening".</p>
+    <div class="cc-win cc-only-d"><img src="/images/panel/d-insights.webp" alt="Insights: what to do next for each brand, in plain sentences" loading="lazy"></div>
+    <div class="cc-only-m"><div class="cc-ph"><img src="/images/panel/m-insights.webp" alt="Insights on a phone: what to do next for each brand" loading="lazy"></div></div>
+    <p class="cc-cap">The screen states its own limit: these are patterns in my posts, not proof of cause.</p>
   </div>
-  <div class="ll-sec">
+
+  <div class="ll-sec"><div class="cc-row flip"><div>
     <div class="ll-num">05 / Publish</div>
-    <h2 class="ll-h2">Write once, review, send to every account</h2>
-    <p class="ll-p">A post starts with a brand, a title and one video. I tick the accounts it should go to, and each gets its own text box so the caption fits the platform. After approval, each post shows one small chip per account: a tick links to the live post, a cross says in one line why it failed, and Retry sends only the accounts that failed.</p>
-    <p class="ll-p">Approve asks twice on purpose. Making something public is the one moment that cannot be undone, so the flow slows down there and nowhere else. Where a platform limits what the app may do, the screen says so instead of failing silently: TikTok videos land in the TikTok inbox until TikTok finishes reviewing the app.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/publish-flow.jpg" alt="Publishing flow designed in Figma: write, pick accounts, approve twice, send in parallel, check each account" loading="lazy"></div>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/publish-posts.jpg" alt="Publish screen: the new post form next to the post list, with a chip per account showing sent, failed or still sending" loading="lazy"></div>
-  </div>
+    <h2 class="ll-h2">Write once, approve, send everywhere</h2>
+    <p class="ll-p">One video, a caption per platform, and the accounts it should go to. After approval every account sends on its own in the background and reports back: a link to the live post, or one plain sentence on what went wrong. Retry touches only what failed, and a post can never go out twice.</p>
+    <p class="ll-p">Publishing is the one step that cannot be undone, so it is the one place where the flow slows down on purpose.</p>
+  </div><div class="cc-ph"><img src="/images/panel/m-publish.webp" alt="Publish: what goes out next, brand by brand" loading="lazy"></div></div></div>
+
   <div class="ll-sec">
-    <div class="ll-num">06 / Today</div>
-    <h2 class="ll-h2">The screen that tells me when to look</h2>
-    <p class="ll-p">The first versions waited for me to open them. The newest screen, Today, does the watching. Every new post is followed for two days and compared with the usual pace of its own account, with fresh counts every 15 minutes. If a post takes off or a connection breaks, my phone gets a notification. I set hard limits, because an alert that cries wolf gets switched off: three a day at most, and none between 10 pm and 8 am.</p>
-    <p class="ll-p">Each morning it names one thing worth doing and does not repeat it for two weeks. A post that does well leaves a follow-up idea on the Ideas page, so a good result turns into a next step by itself.</p>
-    <p class="ll-p">I also connected Control Center to Claude through my own MCP server. In a chat I can ask how a video did, save an idea or prepare a post. It can only read numbers and write drafts: sending still needs my approval on the screen.</p>
+    <div class="ll-num">06 / AI with limits</div>
+    <h2 class="ll-h2">Claude can prepare. Only I can send.</h2>
+    <p class="ll-p">I built an MCP server that connects the tool to Claude. In a chat I can ask how a video did or have a post drafted. What the AI may do is decided in the system, not in a prompt:</p>
+    <div class="ll-cards2">
+      <div class="ll-card"><h3 class="ll-card-t">It may</h3><p class="ll-card-p">Read the numbers, save an idea, write a draft and suggest a time.</p></div>
+      <div class="ll-card"><h3 class="ll-card-t">It may not</h3><p class="ll-card-p">Approve, publish or reply. There is no command for it, so no clever sentence can unlock it.</p></div>
+    </div>
   </div>
+
   <div class="ll-sec">
-    <div class="ll-num">07 / Design system and testing</div>
-    <h2 class="ll-h2">One set of parts, checked on a phone</h2>
-    <p class="ll-p">The screens are built from a small design system I set up in Figma: color tokens for light and dark, two typefaces, and components for buttons, status badges, account chips and KPI tiles. Green means healthy, red means act, amber means wait; the primary button is always the one next step, and destructive actions ask once more.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/components.jpg" alt="Control Center components in Figma: buttons, status badges, account chips and a KPI tile" loading="lazy"></div>
-    <p class="ll-p">I walked through every screen with the jobs it has to do, on a desktop and on a phone: check what went out this morning, fix a post that failed on one account, find the account that lost views. The phone view got the most changes: the post list now comes first, tables keep only the numbers that matter, and every error reads as one plain sentence with the next step.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/mobile.jpg" alt="Control Center on a phone: the publish screen with the post list first" loading="lazy"></div>
+    <div class="ll-num">07 / How it works</div>
+    <h2 class="ll-h2">Small parts, each doing one job</h2>
+    <ol class="cc-flow">
+      <li><i>1</i><b>Collect</b><span>Scripts read the platform APIs five times a day, new posts every 15 minutes.</span></li>
+      <li><i>2</i><b>Check</b><span>A half-empty answer never replaces good data. Broken connections raise a flag.</span></li>
+      <li><i>3</i><b>Show</b><span>Finished pages wait on Cloudflare, so the app opens at once on a phone.</span></li>
+      <li><i>4</i><b>Act</b><span>Drafts wait for my approval. Every send is recorded per account.</span></li>
+    </ol>
+    <p class="ll-p">The first version ran on an off-the-shelf statistics service. It worked within days, then hit account limits and daily quotas, and gave no control over posting. The rules lived in my brief and not in the tool, so moving to my own app took days, not a rethink.</p>
   </div>
+
   <div class="ll-sec">
-    <div class="ll-num">08 / How it was built</div>
-    <h2 class="ll-h2">Three versions, and the option I ruled out</h2>
-    <p class="ll-p"><strong>Version 1, ruled out:</strong> a dashboard inside Claude fed by Windsor.ai, a service that collects social media statistics. It worked within days, then the limits showed: the plan capped the number of accounts, YouTube data stopped every day at the service's quota, and posting could not be controlled the way the brief required.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/v1-dashboard.jpg" alt="Version 1: the first dashboard, built inside Claude (shown in English)" loading="lazy"></div>
-    <p class="ll-p"><strong>Version 2:</strong> my own web app on Google Apps Script, connected straight to the YouTube, Meta and TikTok APIs. Every morning it collects the numbers into a Google Sheet and shows them in a portal only my Google account can open. Keys and access tokens are kept out of the code and out of error messages.</p>
-    <p class="ll-p"><strong>Version 3:</strong> daily use showed two slow spots, so the numbers now also go to a small private page that opens at once on a phone, and after approval every account sends at the same time in the background. Each account keeps its own send record, so a post can never go out twice.</p>
-  </div>
-  <div class="ll-sec">
-    <div class="ll-num">09 / What it saves</div>
+    <div class="ll-num">08 / Result</div>
     <h2 class="ll-h2">About four hours back every week</h2>
-    <p class="ll-p">Worked out from my own task times, before and after, and my real posting numbers when I measured it (447 posts in 180 days). Checking the 13 accounts I had at the time, one app at a time, took about 20 minutes a day; the overview answers the same questions in about five. Comparing periods, brands and platforms took about 100 minutes a week; now it is a change of filter. Setting up each upload by hand took about three and a half minutes per account; approving one video for every account takes about one and a half.</p>
+    <p class="ll-p">Measured on my own tasks with the 13 accounts I had then. The daily check went from about 20 minutes to five. Comparing periods took 100 minutes a week and is now a filter. Uploading by hand took three and a half minutes per account; approving one video for all of them takes one and a half.</p>
   </div>
+
   <div class="ll-sec">
-    <div class="ll-num">10 / Reflection</div>
-    <h2 class="ll-h2">Ship the first version to find the real requirements</h2>
-    <p class="ll-p">Version 1 was not wasted. Using it every morning showed which numbers I actually looked at, which alerts were useful, and where an off-the-shelf service would always fall short. Because the rules lived in the brief and not in a tool, moving to my own app took days, not a rethink.</p>
-    <p class="ll-p">I do not write code by hand. My job was the product: deciding what to build, what it must never do, how each screen should read, and checking every number it shows. The limit of this project is that it has one user, me. The next step is to put it in front of another person who runs several accounts and watch where they get stuck.</p>
+    <div class="ll-num">09 / Reflection</div>
+    <h2 class="ll-h2">What I would tell the next team</h2>
+    <p class="ll-p">I do not write code by hand. My job was the product: what to build, what it must never do, how each screen reads, and checking every number against the platform's own. The limit is that it has one user, me. The next step is to put it in front of someone else who runs several accounts and watch where they get stuck.</p>
   </div>
 </div>

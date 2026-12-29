@@ -38,9 +38,9 @@ REMOVE_WIP = ("AI VIDEO STUDIO", "THE SOFT START PLANNER", "VEIL & VESPER", "COR
 # New case studies added on top of the Webflow ones: slug, card image, card title, card text, page title, meta description.
 CASE_STUDIES = [
     ("control-center", "auto-card.png",
-     "Control Center: one dashboard to measure and publish across every account",
-     "A web app I designed and built for five brands: every account's numbers on one screen, advice from my own posts, and one approval to post everywhere.",
-     "Control Center: Social Media Dashboard Case Study | Nebi Kurtulus",
+     "Control Center: five brands, 17 accounts, one screen",
+     "The tool I designed and built to run five brands: it collects the numbers, says what needs me today, and publishes everywhere only after I approve.",
+     "Control Center: Automation & AI Case Study | Nebi Kurtulus",
      "How I designed and built Control Center, a dashboard and publishing tool for five brands across YouTube, Instagram, Facebook and TikTok."),
     ("neo-construction", "neo-card.png",
      "NEO Construction: a contractor's website, and the desk behind it",
@@ -312,7 +312,7 @@ function run(el,to,ms){var calm=matchMedia('(prefers-reduced-motion: reduce)').m
  (function step(t){if(me!==el.token)return;var k=Math.min(1,Math.max(0,(t-t0)/ms)),v=Math.round(from+(to-from)*(1-Math.pow(1-k,4)));el.shown=v;el.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step)})(t0);
  // Where frames do not run (crawlers, background tabs) the real number must still land.
  setTimeout(function(){if(me===el.token&&el.shown!==to){el.token++;el.shown=to;el.textContent=to.toLocaleString('en-US')}},ms+400)}
-(function(){var els=[].slice.call(document.querySelectorAll('.nk-count,.nk-n'));if(!els.length)return;
+(function(){var els=[].slice.call(document.querySelectorAll('.nk-count,.nk-n,[data-live]'));if(!els.length)return;
  els.forEach(function(e){e.nk=num(e.textContent)});
  var io=new IntersectionObserver(function(list){list.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);x.target.seen=true;run(x.target,x.target.nk,x.target.classList.contains('nk-count')?2200:1200)})},{threshold:.3});
  els.forEach(function(e){io.observe(e)});
@@ -499,7 +499,7 @@ for page in root.rglob("*.html"):
     out = str(soup)
     out = re.sub(r"(©\s*(?:Nebi Kurtulus\s*)?)20(?:1\d|2[0-5])", r"\g<1>2026", out)  # footer year from the old template
     out = out.replace("</head>", BADGE_CSS + MORE_CSS + FILM_CSS + "</head>", 1)
-    if "nk-count" in out:
+    if "data-live=" in out:
         out = out.replace("</body>", FILM_JS + "</body>", 1)
     page.write_text(out, encoding="utf-8")
     print("cleaned", page)
