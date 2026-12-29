@@ -271,13 +271,13 @@ BIO = ("On my own time I build things: two iPhone apps, automations and internal
        "and short-form video channels that have reached millions of views.")
 DEMO_CARD = """<a class="wip-card-2" href="https://www.sparehourlabs.com/#demos" target="_blank" rel="noopener"><div class="wip-top-2"><div class="wip-num">02</div><div class="wip-status-live-2">Launched</div></div><h3 class="wip-name">Five industry demos</h3><p class="wip-kind">Working automation demos</p><p class="wip-desc-2">One small tool each for clinics, restaurants, trades, offices and real estate. They run on sample data, with no sign-up.</p><div class="wip-tags"><div class="wip-tag-2">Automation</div><div class="wip-tag-2">Prototyping</div><div class="wip-tag-2">AI-assisted build</div></div><div class="wip-link">Try a demo \u2192</div></a>"""
 HOME_FILMS = """<section class="nk-home-films"><div class="nk-hf-in"><div class="nk-hf-eye">Videos</div><h2>Films I made</h2>
-<div class="nk-counter"><div class="nk-count" data-live="total">6,490,784</div><p>views on the posts of the last 180 days, across every channel I run.</p></div>
-<p>Brand films, history shorts, recipe reels and product tours. I write, design and edit them myself with AI tools.</p>
+<p>One everyday problem per film, told in under thirty seconds. I write, design and edit them myself with AI tools.</p>
 <div class="nk-hf-row">%s</div><a class="nk-hf-all" href="/videos">Watch all videos \u2192</a></div></section>""" % "".join(
     f'<a href="/videos"><img src="/films/{slug}.jpg" alt="{title}" loading="lazy"><span class="nk-play" aria-hidden="true"></span><strong>{title}</strong></a>'
     for slug, title in (("two-doors", "Two doors"), ("pizza", "Pizza"), ("same-list", "Same list"), ("six-twenty", "Six twenty")))
 FILM_CSS = """<style>
 .nk-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin:8px 0 36px}
+.nk-films.nk-small{grid-template-columns:repeat(4,minmax(0,1fr))}
 .nk-film{margin:0;min-width:0;text-align:left}.nk-film video,.nk-yt{display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:16px;overflow:hidden;background:#111;object-fit:cover;position:relative}
 .nk-yt{cursor:pointer}.nk-yt img,.nk-yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .nk-film figcaption{text-align:left;padding:12px 2px 0;font:400 15px/1.45 Montserrat,Arial,sans-serif;color:#cfcfcf}.nk-film figcaption strong{display:block;color:#fff;font-weight:600;font-size:16px;margin-bottom:3px}
@@ -300,7 +300,7 @@ FILM_CSS = """<style>
 .nk-hf-row .nk-play{top:calc(50% - 16px)}.nk-hf-row strong{display:block;font-weight:600;font-size:16px;padding-top:12px}
 .nk-hf-all{display:inline-block;margin-top:34px;color:#fabd05;font-weight:600;font-size:18px;text-decoration:none}
 @media(max-width:991px){.nk-hf-in h2{font-size:60px}.nk-demos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:767px){.nk-films,.nk-hf-row,.nk-demos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.nk-hf-in h2{font-size:44px}.nk-home-films{padding:80px 6% 10px}.nk-phones{gap:12px}.nk-phones img{border-radius:14px}.nk-film figcaption{font-size:14px}}
+@media(max-width:767px){.nk-films,.nk-films.nk-small,.nk-hf-row,.nk-demos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.nk-hf-in h2{font-size:44px}.nk-home-films{padding:80px 6% 10px}.nk-phones{gap:12px}.nk-phones img{border-radius:14px}.nk-film figcaption{font-size:14px}}
 </style>"""
 FILM_JS = """<script>
 function num(s){return parseInt(String(s).replace(/[^0-9]/g,''),10)||0}
@@ -383,8 +383,8 @@ def add_resume_link(soup):
 
 
 # Pages built the same way that are not case studies, so they get no card in the work grid.
-PAGES = [("videos", "Videos: Brand Films, History Shorts and Product Tours | Nebi Kurtulus",
-          "Short films I wrote, designed and edited: Spare Hour Labs brand films, CoreLogic military history, LeanEats recipes and product tours.")]
+PAGES = [("videos", "Videos: Brand Films and Shorts | Nebi Kurtulus",
+          "Short films I wrote, designed and edited: Spare Hour Labs brand films, and earlier shorts from CoreLogic and LeanEats.")]
 for slug, page_title, description in PAGES:
     build_case_study(slug, page_title, description)
 
