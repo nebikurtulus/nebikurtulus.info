@@ -25,7 +25,7 @@ COVERS = {
 # Screen recordings already made for the Spare Hour Labs site; reused for the work cards.
 VIDEOS = {"core": "https://www.sparehourlabs.com/work/corelogic", "lean": "https://www.sparehourlabs.com/work/leaneats"}
 # Sites with no recording yet get one made here: prefix -> url.
-RECORD = {"shl": "https://www.sparehourlabs.com/", "beaute": "https://beauteclinique.net.br/en/", "peri": "https://peritally.com/"}
+RECORD = {"capy": "https://capyzest.com/", "shl": "https://www.sparehourlabs.com/", "beaute": "https://beauteclinique.net.br/en/", "peri": "https://peritally.com/"}
 
 SCROLL_TOUR = """async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -100,6 +100,20 @@ def dismiss_cookies(page):
             return
         except Exception:
             pass
+
+
+# App screens from the product's own site, for its case study.
+APP_SCREENS = {"capy-answer.webp": "screen-answer", "capy-feedback.webp": "screen-feedback", "capy-gym.webp": "screen-gym"}
+
+
+def fetch_app_screens():
+    for name, screen in APP_SCREENS.items():
+        try:
+            req = urllib.request.Request(f"https://capyzest.com/img/{screen}.webp", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                (out / name).write_bytes(resp.read())
+        except Exception as err:
+            print("could not download", screen, err)
 
 
 def fetch_videos():
@@ -188,6 +202,7 @@ with sync_playwright() as p:
         except Exception as err:
             print("could not build cover for", prefix, err)
     fetch_videos()
+    fetch_app_screens()
     for prefix, url in RECORD.items():
         try:
             record_scroll(browser, prefix, url)

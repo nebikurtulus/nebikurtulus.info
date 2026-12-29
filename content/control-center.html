@@ -1,20 +1,20 @@
 <div class="ll-wrap">
   <div class="ll-eyebrow">Internal tool, dashboard design and automation</div>
   <h1 class="ll-title">Control Center: one dashboard to measure, learn from and publish to every account</h1>
-  <p class="ll-lead">I run five brands, CoreLogic, LeanEats, Fluent Card, Peritally and Spare Hour Labs, across 13 accounts on YouTube, Instagram, Facebook and TikTok, plus their websites. Checking every account one by one took hours and I noticed problems late. With Claude as my engineering partner, I designed and built Control Center: a private web app that collects every account's numbers each morning, tells me what is working, and sends one video to every account only after I approve it.</p>
+  <p class="ll-lead">I run five brands, CoreLogic, LeanEats, Capyzest, Peritally and Spare Hour Labs, across 17 accounts on YouTube, Instagram, Facebook and TikTok, plus their websites. Checking every account one by one took hours and I noticed problems late. With Claude as my engineering partner, I designed and built Control Center: a private web app that collects every account's numbers five times a day, tells me what is working, and sends one video to every account only after I approve it.</p>
   <div class="ll-frame"><img class="ll-img" src="/images/cc/light-overview.jpg" alt="Control Center overview with real numbers: followers, new followers, views, views of posts published, engagement, posts and website visits across all brands and platforms over the last 180 days" loading="lazy"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:34px 0 8px">
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">4.5M</div><div style="font-size:14px;opacity:.75;margin-top:6px">views tracked across every channel in the last 180 days</div></div>
-    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">501</div><div style="font-size:14px;opacity:.75;margin-top:6px">posts compared to find what works</div></div>
+    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">6.4M</div><div style="font-size:14px;opacity:.75;margin-top:6px">views on the posts of the last 180 days (24 December 2026)</div></div>
+    <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">503</div><div style="font-size:14px;opacity:.75;margin-top:6px">posts compared to find what works</div></div>
     <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">2 clicks</div><div style="font-size:14px;opacity:.75;margin-top:6px">to send one video to every account, after review</div></div>
     <div style="border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:18px 20px"><div style="font:700 34px/1.1 'Space Grotesk',Inter,sans-serif">~4 h</div><div style="font-size:14px;opacity:.75;margin-top:6px">saved every week, from my own task times</div></div>
   </div>
-  <div style="display:flex;justify-content:center;margin:30px 0 10px"><video src="/images/cc/short.mp4" poster="/images/cc/short-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A 26-second tour of Control Center: the overview, insights from 501 posts and publishing to every account" style="width:100%;max-width:340px;border-radius:18px;display:block;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)"></video></div>
+  <div style="display:flex;justify-content:center;margin:30px 0 10px"><video src="/images/cc/short.mp4" poster="/images/cc/short-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A 26-second tour of Control Center: the overview, insights from about 500 posts and publishing to every account" style="width:100%;max-width:340px;border-radius:18px;display:block;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)"></video></div>
   <div class="ll-meta">
     <div><div class="ll-meta-k">Role</div><div class="ll-meta-v">Product owner and designer, built with Claude</div></div>
-    <div><div class="ll-meta-k">Scope</div><div class="ll-meta-v">5 brands, 13 accounts on YouTube, Instagram, Facebook and TikTok, plus 4 websites</div></div>
+    <div><div class="ll-meta-k">Scope</div><div class="ll-meta-v">5 brands, 17 accounts on YouTube, Instagram, Facebook and TikTok, plus 4 websites</div></div>
     <div><div class="ll-meta-k">Stack</div><div class="ll-meta-v">Google Apps Script, Google Sheets, YouTube Data API, Meta Graph API, TikTok API, Cloudflare Pages and analytics, Figma</div></div>
-    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Dashboard, insights, publishing queue, fast phone view, PDF report, weekly email, design system in Figma</div></div>
+    <div><div class="ll-meta-k">Deliverables</div><div class="ll-meta-v">Dashboard, insights, live alerts, ideas, publishing queue, MCP connector, phone view, PDF report, weekly email, design system in Figma</div></div>
   </div>
 
   <div class="ll-sec">
@@ -39,8 +39,8 @@
     <div class="ll-num">04 / Insights</div>
     <h2 class="ll-h2">What my own posts say about what works</h2>
     <p class="ll-p">Numbers alone do not say what to do next. Insights compares every stored post with the typical (median) post of its own account, so an account with 300 followers and one with 6,700 can be read side by side, and one viral post does not pull the scale up. It turns the result into plain advice, and a note states its limits: these are patterns in my own posts, not proof of cause.</p>
-    <p class="ll-p">The current read, from 501 posts: one CoreLogic post did 264 times the typical post of its account, so the advice is a follow-up on the same topic. Posting more is not the same as more views: the account that posts 10.4 times a week gets 862 views on a typical post, while one that posts 5 times a week gets 3,660. The advice is worked out brand by brand, because pooled together the brands cancel each other out: morning posts do 0.8 times the usual overall, but 1.4 times on LeanEats.</p>
-    <div class="ll-frame"><img class="ll-img" src="/images/cc/insights-brand.jpg" alt="What to do next: the strongest advice for each brand, from 501 posts" loading="lazy"></div>
+    <p class="ll-p">The current read, from 503 posts: one LeanEats post did 1,009 times the typical post of its account, so the advice is a follow-up on the same topic. Posting more is not the same as more views: the account that posts 10.4 times a week gets 862 views on a typical post, while one that posts 5 times a week gets 3,660. The advice is worked out brand by brand, because pooled together the brands cancel each other out: morning posts do 0.8 times the usual overall, but 1.4 times on LeanEats.</p>
+    <div class="ll-frame"><img class="ll-img" src="/images/cc/insights-brand.jpg" alt="What to do next: the strongest advice for each brand, from 503 posts" loading="lazy"></div>
     <p class="ll-p"><strong>What I changed after using it.</strong> The first day and time charts used bars that all started at zero, so the difference between 0.8 and 1.1 was hard to see. Now every bar starts at the line for a typical post and grows right when a group does better and left when it does worse.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/insights-bars.jpg" alt="Best day and best time to post, from 501 posts: bars grow right or left of the line for a typical post" loading="lazy"></div>
     <p class="ll-p">Any post opens a detail panel with a one-sentence verdict, a next step, and how long people watched. A post that held viewers but got few views is flagged for a new title; one that was seen a lot but lost viewers early is flagged for a tighter opening.</p>
@@ -55,7 +55,14 @@
     <div class="ll-frame"><img class="ll-img" src="/images/cc/publish-posts.jpg" alt="Publish screen: the new post form next to the post list, with a chip per account showing sent, failed or still sending" loading="lazy"></div>
   </div>
   <div class="ll-sec">
-    <div class="ll-num">06 / Design system and testing</div>
+    <div class="ll-num">06 / Today</div>
+    <h2 class="ll-h2">The screen that tells me when to look</h2>
+    <p class="ll-p">The first versions waited for me to open them. The newest screen, Today, does the watching. Every new post is followed for two days and compared with the usual pace of its own account, with fresh counts every 15 minutes. If a post takes off or a connection breaks, my phone gets a notification. I set hard limits, because an alert that cries wolf gets switched off: three a day at most, and none between 10 pm and 8 am.</p>
+    <p class="ll-p">Each morning it names one thing worth doing and does not repeat it for two weeks. A post that does well leaves a follow-up idea on the Ideas page, so a good result turns into a next step by itself.</p>
+    <p class="ll-p">I also connected Control Center to Claude through my own MCP server. In a chat I can ask how a video did, save an idea or prepare a post. It can only read numbers and write drafts: sending still needs my approval on the screen.</p>
+  </div>
+  <div class="ll-sec">
+    <div class="ll-num">07 / Design system and testing</div>
     <h2 class="ll-h2">One set of parts, checked on a phone</h2>
     <p class="ll-p">The screens are built from a small design system I set up in Figma: color tokens for light and dark, two typefaces, and components for buttons, status badges, account chips and KPI tiles. Green means healthy, red means act, amber means wait; the primary button is always the one next step, and destructive actions ask once more.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/components.jpg" alt="Control Center components in Figma: buttons, status badges, account chips and a KPI tile" loading="lazy"></div>
@@ -63,7 +70,7 @@
     <div class="ll-frame"><img class="ll-img" src="/images/cc/mobile.jpg" alt="Control Center on a phone: the publish screen with the post list first" loading="lazy"></div>
   </div>
   <div class="ll-sec">
-    <div class="ll-num">07 / How it was built</div>
+    <div class="ll-num">08 / How it was built</div>
     <h2 class="ll-h2">Three versions, and the option I ruled out</h2>
     <p class="ll-p"><strong>Version 1, ruled out:</strong> a dashboard inside Claude fed by Windsor.ai, a service that collects social media statistics. It worked within days, then the limits showed: the plan capped the number of accounts, YouTube data stopped every day at the service's quota, and posting could not be controlled the way the brief required.</p>
     <div class="ll-frame"><img class="ll-img" src="/images/cc/v1-dashboard.jpg" alt="Version 1: the first dashboard, built inside Claude (shown in English)" loading="lazy"></div>
@@ -71,16 +78,16 @@
     <p class="ll-p"><strong>Version 3:</strong> daily use showed two slow spots, so the numbers now also go to a small private page that opens at once on a phone, and after approval every account sends at the same time in the background. Each account keeps its own send record, so a post can never go out twice.</p>
   </div>
   <div class="ll-sec">
-    <div class="ll-num">08 / What it saves</div>
+    <div class="ll-num">09 / What it saves</div>
     <h2 class="ll-h2">About four hours back every week</h2>
-    <p class="ll-p">Worked out from my own task times, before and after, and my real posting numbers (447 posts in the last 180 days). Checking 13 accounts one app at a time took about 20 minutes a day; the overview answers the same questions in about five. Comparing periods, brands and platforms took about 100 minutes a week; now it is a change of filter. Setting up each upload by hand took about three and a half minutes per account; approving one video for every account takes about one and a half.</p>
+    <p class="ll-p">Worked out from my own task times, before and after, and my real posting numbers when I measured it (447 posts in 180 days). Checking the 13 accounts I had at the time, one app at a time, took about 20 minutes a day; the overview answers the same questions in about five. Comparing periods, brands and platforms took about 100 minutes a week; now it is a change of filter. Setting up each upload by hand took about three and a half minutes per account; approving one video for every account takes about one and a half.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px">
       <img src="/images/cc/light-overview.jpg" alt="Control Center in the light theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
       <img src="/images/cc/dark-overview.jpg" alt="Control Center in the dark theme" loading="lazy" style="width:100%;border-radius:12px;display:block">
     </div>
   </div>
   <div class="ll-sec">
-    <div class="ll-num">09 / Reflection</div>
+    <div class="ll-num">10 / Reflection</div>
     <h2 class="ll-h2">Ship the first version to find the real requirements</h2>
     <p class="ll-p">Version 1 was not wasted. Using it every morning showed which numbers I actually looked at, which alerts were useful, and where an off-the-shelf service would always fall short. Because the rules lived in the brief and not in a tool, moving to my own app took days, not a rethink.</p>
     <p class="ll-p">I do not write code by hand. My job was the product: deciding what to build, what it must never do, how each screen should read, and checking every number it shows. The limit of this project is that it has one user, me. The next step is to put it in front of another person who runs several accounts and watch where they get stuck.</p>
